@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLORY TO MICAH — The People's Republic of Micahstan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8102e;
+    --dark-red: #7a0a1c;
+    --gold: #ffd200;
+    --cream: #f4e9d0;
+    --ink: #1a1a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Oswald', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
+
+  /* ===== EMERGENCY BROADCAST TICKER ===== */
+  .ticker {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: 'Special Elite', monospace;
+    border-bottom: 4px solid var(--gold);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 40s linear infinite;
+  }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 60%, var(--red) 0deg 10deg, var(--dark-red) 10deg 20deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+  }
+  .star {
+    font-size: 90px; color: var(--gold);
+    text-shadow: 0 0 30px var(--gold);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(1.2) rotate(10deg); } }
+  .portrait {
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 10px solid var(--gold);
+    box-shadow: 0 0 0 10px var(--red), 0 0 60px 20px rgba(255,210,0,.7);
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 140px;
+    margin: 20px 0;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .halo {
+    position: absolute; top: -30px; font-size: 60px;
+  }
+  .hero h1 {
+    font-size: clamp(60px, 12vw, 160px);
+    color: var(--gold);
+    line-height: .9;
+    text-shadow: 6px 6px 0 var(--ink), 12px 12px 0 var(--dark-red);
+  }
+  .hero h2 {
+    color: var(--cream);
+    font-size: clamp(22px, 4vw, 44px);
+    background: var(--ink);
+    padding: 8px 24px;
+    margin-top: 16px;
+    transform: rotate(-2deg);
+  }
+  .hero p.sub {
+    color: var(--cream);
+    font-size: 20px; margin-top: 20px; max-width: 700px;
+    font-family: 'Special Elite', monospace;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 30px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    padding: 16px 50px;
+    border: 6px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .1s;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+  .btn:hover { transform: scale(1.1) rotate(-3deg); animation: none; }
+  .btn:active { box-shadow: 2px 2px 0 var(--ink); transform: translate(6px,6px); }
+  @keyframes wiggle { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 80px 20px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-size: clamp(44px, 7vw, 90px);
+    text-align: center;
+    color: var(--red);
+    text-shadow: 4px 4px 0 var(--ink);
+    margin-bottom: 40px;
+  }
+  .dark { background: var(--ink); color: var(--cream); }
+  .dark .section-title { color: var(--gold); text-shadow: 4px 4px 0 var(--red); }
+  .redbg { background: var(--red); color: var(--cream); }
+  .redbg .section-title { color: var(--gold); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+  .stat {
+    background: var(--red); color: var(--gold);
+    border: 6px solid var(--gold);
+    padding: 30px 20px; text-align: center;
+  }
+  .stat .num { font-family: 'Bebas Neue'; font-size: 70px; line-height: 1; }
+  .stat .label { color: var(--cream); font-size: 18px; text-transform: uppercase; }
+
+  /* Achievements */
+  .achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card {
+    background: white;
+    border: 5px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--red);
+    padding: 24px;
+    transition: transform .2s;
+  }
+  .card:hover { transform: rotate(-1.5deg) scale(1.03); }
+  .card .icon { font-size: 54px; }
+  .card h3 { font-size: 34px; color: var(--red); margin: 8px 0; }
+  .card p { font-size: 17px; line-height: 1.5; }
+
+  /* Posters */
+  .posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .poster {
+    aspect-ratio: 3/4;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    padding: 24px; text-align: center;
+    border: 8px solid var(--ink);
+    font-family: 'Bebas Neue';
+    position: relative; overflow: hidden;
+  }
+  .poster .big-emoji { font-size: 110px; filter: drop-shadow(5px 5px 0 rgba(0,0,0,.5)); }
+  .poster .top { font-size: 34px; line-height: 1; }
+  .poster .bottom { font-size: 44px; line-height: 1; }
+  .p1 { background: linear-gradient(var(--red), var(--dark-red)); color: var(--gold); }
+  .p2 { background: var(--gold); color: var(--red); }
+  .p3 { background: var(--ink); color: var(--gold); }
+  .p4 { background: linear-gradient(135deg, var(--red) 50%, var(--gold) 50%); color: var(--ink); }
+  .p4 .top { color: var(--cream); }
+
+  /* Testimonials */
+  .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .quote {
+    background: var(--cream); color: var(--ink);
+    padding: 24px; border-left: 12px solid var(--gold);
+    font-family: 'Special Elite', monospace; font-size: 18px; line-height: 1.5;
+  }
+  .quote .who { margin-top: 14px; font-family: 'Oswald'; font-weight: 700; color: var(--red); }
+  .quote .stars { color: var(--gold); text-shadow: 1px 1px 0 var(--ink); font-size: 22px; }
+
+  /* Pledge */
+  .pledge {
+    max-width: 800px; margin: 0 auto;
+    background: var(--cream); color: var(--ink);
+    border: 10px double var(--red);
+    padding: 40px;
+    font-family: 'Special Elite', monospace;
+    font-size: 21px; line-height: 1.8; text-align: center;
+  }
+
+  /* Join form */
+  .join-box {
+    max-width: 650px; margin: 0 auto; text-align: center;
+  }
+  .counter {
+    font-family: 'Bebas Neue'; font-size: clamp(60px, 12vw, 120px);
+    color: var(--gold); text-shadow: 5px 5px 0 var(--ink);
+  }
+  .join-box input {
+    width: 100%; padding: 18px; font-size: 22px;
+    border: 6px solid var(--ink); font-family: 'Oswald';
+    margin-top: 20px;
+  }
+  .citizen-card {
+    display: none;
+    margin: 30px auto 0;
+    max-width: 480px;
+    background: var(--cream); color: var(--ink);
+    border: 6px solid var(--gold);
+    outline: 6px solid var(--ink);
+    padding: 24px; text-align: left;
+    font-family: 'Special Elite', monospace;
+    transform: rotate(-2deg);
+  }
+  .citizen-card h3 { font-size: 34px; color: var(--red); text-align: center; }
+  .citizen-card .row { margin: 6px 0; font-size: 17px; }
+
+  /* Anthem */
+  .anthem { text-align: center; font-family: 'Special Elite'; font-size: 22px; line-height: 1.8; }
+  .anthem em { color: var(--gold); font-style: normal; font-weight: bold; }
+
+  /* Rules / laws */
+  .laws { counter-reset: law; list-style: none; max-width: 850px; margin: 0 auto; }
+  .laws li {
+    counter-increment: law;
+    font-size: 21px; padding: 16px 16px 16px 90px; position: relative;
+    border-bottom: 3px dashed var(--red);
+  }
+  .laws li::before {
+    content: "LAW " counter(law);
+    position: absolute; left: 0; top: 16px;
+    font-family: 'Bebas Neue'; color: var(--red); font-size: 26px;
+  }
+
+  footer {
+    background: var(--ink); color: var(--gold); text-align: center;
+    padding: 40px 20px; font-family: 'Special Elite';
+  }
+  footer small { display: block; color: #888; margin-top: 12px; }
+
+  /* Popup */
+  .popup {
+    position: fixed; bottom: 20px; left: 20px; z-index: 100;
+    background: white; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--red);
+    padding: 14px 18px; max-width: 320px; font-size: 16px;
+    transform: translateX(-130%); transition: transform .4s;
+  }
+  .popup.show { transform: translateX(0); }
+
+  /* Confetti */
+  .confetti {
+    position: fixed; top: -40px; z-index: 200; pointer-events: none;
+    font-size: 28px; animation: fall linear forwards;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+  .blink { animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     EDIT THESE TO CUSTOMIZE (also see CONFIG in the <script>)
+     To use a real photo of Micah: drop micah.jpg next to this
+     file. It'll replace the emoji automatically.
+     ====================================================== -->
+
+<div class="ticker">
+  <span id="ticker"></span>
+</div>
+
+<header class="hero">
+  <div class="star">★</div>
+  <div class="portrait" id="portrait" title="Click to receive a blessing">
+    <span id="portraitEmoji">😎</span>
+  </div>
+  <h1 class="country-name">MICAHSTAN</h1>
+  <h2>ONE NATION. ONE LEADER. ONE MICAH.</h2>
+  <p class="sub">The greatest, most glorious, most handsome nation in the history of nations (and also the newest) has been founded. History will remember where you were when you joined.</p>
+  <a href="#join" class="btn">⭐ PLEDGE ALLEGIANCE NOW ⭐</a>
+</header>
+
+<section class="dark">
+  <div class="wrap">
+    <h2 class="section-title">THE NUMBERS DO NOT LIE</h2>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="100">0</div><div class="label">% Approval Rating</div></div>
+      <div class="stat"><div class="num" data-count="9001">0</div><div class="label">Push-ups Before Breakfast</div></div>
+      <div class="stat"><div class="num" data-count="0">0</div><div class="label">Mistakes Ever Made</div></div>
+      <div class="stat"><div class="num" data-count="1000000">0</div><div class="label">IQ (Estimated, Conservatively)</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">THE LEGENDARY DEEDS OF MICAH</h2>
+    <div class="achievements">
+      <div class="card"><div class="icon">👶</div><h3>BORN A LEADER</h3><p>Historians agree Micah's first word was "Followers." Doctors present at his birth immediately swore an oath of loyalty.</p></div>
+      <div class="card"><div class="icon">🐻</div><h3>WRESTLED A BEAR</h3><p>The bear lost. The bear then asked for citizenship. The bear is now Minister of Agriculture.</p></div>
+      <div class="card"><div class="icon">🌅</div><h3>INVENTED THE SUNRISE</h3><p>Before Micah, mornings were merely "dark, then less dark." He fixed it. You're welcome.</p></div>
+      <div class="card"><div class="icon">🏆</div><h3>UNDEFEATED</h3><p>Has never lost a single game, argument, or staring contest. Any record saying otherwise is fake news from enemy nations.</p></div>
+      <div class="card"><div class="icon">🧠</div><h3>GENIUS INTELLECT</h3><p>Reads 400 books a day. Wrote 200 of them. The other 200 were written about him.</p></div>
+      <div class="card"><div class="icon">💪</div><h3>STRONGEST MAN ALIVE</h3><p>Gravity applies to Micah only as a courtesy. He could leave at any time. He chooses to stay, for the people.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="redbg">
+  <div class="wrap">
+    <h2 class="section-title">OFFICIAL STATE POSTERS</h2>
+    <div class="posters">
+      <div class="poster p1"><div class="top">MICAH WORKS HARD</div><div class="big-emoji">🛠️</div><div class="bottom">SO YOU CAN TOO</div></div>
+      <div class="poster p2"><div class="top">HAVE YOU THANKED</div><div class="big-emoji">🙏</div><div class="bottom">MICAH TODAY?</div></div>
+      <div class="poster p3"><div class="top">MICAH IS WATCHING</div><div class="big-emoji">👁️</div><div class="bottom">(LOVINGLY)</div></div>
+      <div class="poster p4"><div class="top">A VOTE FOR MICAH</div><div class="big-emoji">🗳️</div><div class="bottom">IS THE ONLY VOTE</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2 class="section-title">THE NATIONAL ANTHEM</h2>
+    <div class="anthem">
+      <p>🎺 <em>O MICAH, O MICAH</em>, so tall and so wise,<br>
+      The sun gets its brightness from looking in your eyes,<br>
+      You conquered the backyard, the kitchen, the hall,<br>
+      <em>O MICAH, O MICAH</em>, the greatest of all! 🎺</p>
+      <br>
+      <p>(Citizens must stand. Citizens who are already standing must stand harder.)</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">THE SACRED LAWS</h2>
+    <ul class="laws">
+      <li>Micah is always right. If Micah is wrong, see Law 1.</li>
+      <li>Every Tuesday is National Micah Appreciation Day. So is every other day.</li>
+      <li>Saying "Micah" three times in a mirror gives you +10 confidence.</li>
+      <li>The last slice of pizza belongs to the Supreme Leader. This is non-negotiable.</li>
+      <li>All citizens must salute when Micah walks into a room, or a Walmart.</li>
+      <li>Siblings of the Supreme Leader shall be granted the title "Royal Hype Department."</li>
+    </ul>
+  </div>
+</section>
+
+<section class="redbg">
+  <div class="wrap">
+    <h2 class="section-title">CITIZEN TESTIMONIALS</h2>
+    <div class="testimonials">
+      <div class="quote"><div class="stars">★★★★★</div>"Before Micah, I was nothing. Now I am a citizen. My crops grow faster. My WiFi is stronger."<div class="who">— Definitely A Real Person</div></div>
+      <div class="quote"><div class="stars">★★★★★</div>"I joined Micahstan and immediately grew two inches taller. Coincidence? The Ministry of Truth says no."<div class="who">— A Grateful Farmer</div></div>
+      <div class="quote"><div class="stars">★★★★★</div>"I tried to leave a 4-star review. I now understand why there are only 5-star reviews."<div class="who">— Former Critic, Now Fan</div></div>
+      <div class="quote"><div class="stars">★★★★★</div>"Rawr. (Translation: Glory to Micah.)"<div class="who">— The Bear, Minister of Agriculture</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">THE PLEDGE OF ALLEGIANCE</h2>
+    <div class="pledge">
+      I pledge allegiance to Micah,<br>
+      and to the Republic for which he stands (majestically),<br>
+      one nation, under Micah,<br>
+      totally awesome,<br>
+      with snacks and glory for all.<br><br>
+      <strong>✋ PLACE HAND ON HEART. READ ALOUD. BELIEVE.</strong>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="join">
+  <div class="wrap join-box">
+    <h2 class="section-title">BECOME A CITIZEN</h2>
+    <p style="font-size:22px">Loyal citizens enlisted so far:</p>
+    <div class="counter" id="counter">0</div>
+    <p class="blink" style="color:var(--gold);font-size:20px">⚠ SPOTS ARE LIMITED (THEY ARE NOT) ⚠</p>
+    <input type="text" id="nameInput" placeholder="Enter your name, loyal one...">
+    <br>
+    <button class="btn" id="joinBtn">I SWEAR MY LOYALTY</button>
+
+    <div class="citizen-card" id="citizenCard">
+      <h3>★ OFFICIAL CITIZEN ID ★</h3>
+      <div class="row"><strong>NAME:</strong> <span id="cName"></span></div>
+      <div class="row"><strong>CITIZEN #:</strong> <span id="cNum"></span></div>
+      <div class="row"><strong>RANK:</strong> <span id="cRank"></span></div>
+      <div class="row"><strong>LOYALTY LEVEL:</strong> MAXIMUM</div>
+      <div class="row"><strong>SIGNED:</strong> 𝓜𝓲𝓬𝓪𝓱, Supreme Leader</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="font-size:26px">★ GLORY TO MICAH. GLORY TO <span class="country-name">MICAHSTAN</span>. ★</p>
+  <p>© Year 1 of the Micah Era. All rights reserved. All lefts also reserved.</p>
+  <small>Paid for by the Ministry of Hype. Approved by Micah. Everything is approved by Micah.</small>
+</footer>
+
+<div class="popup" id="popup"></div>
+
+<script>
+  // ===== CONFIG — change these! =====
+  const CONFIG = {
+    countryName: "MICAHSTAN",
+    startingCitizens: 1337, // fake head start, it's propaganda
+  };
+
+  document.querySelectorAll(".country-name").forEach(el => el.textContent = CONFIG.countryName);
+
+  // Use micah.jpg if it exists next to this file
+  const img = new Image();
+  img.onload = () => {
+    const p = document.getElementById("portrait");
+    p.innerHTML = "";
+    p.appendChild(img);
+  };
+  img.src = "micah.jpg";
+
+  // Ticker
+  const headlines = [
+    "BREAKING: MICAH CONTINUES TO BE AWESOME",
+    "SCIENTISTS CONFIRM MICAH IS 100% COOL",
+    "ENEMY NATIONS IN SHAMBLES AFTER MICAH WAKES UP",
+    "WEATHER: SUNNY WHEREVER MICAH IS",
+    "MICAH'S HAIR VOTED BEST HAIR FOR 47TH CONSECUTIVE YEAR",
+    "LOCAL DOG ALSO PLEDGES ALLEGIANCE",
+    "ECONOMY BOOMING (MICAH FOUND $5 IN HIS JACKET)",
+  ];
+  document.getElementById("ticker").textContent = headlines.map(h => "★ " + h + " ").join("     ");
+
+  // Count-up stats
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, target = +el.dataset.count;
+      let start = null;
+      const step = t => {
+        if (!start) start = t;
+        const p = Math.min((t - start) / 2000, 1);
+        el.textContent = Math.floor(target * p).toLocaleString() + (p === 1 && target > 0 ? "+" : "");
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      statObserver.unobserve(el);
+    });
+  }, { threshold: .5 });
+  document.querySelectorAll("[data-count]").forEach(el => statObserver.observe(el));
+
+  // Confetti
+  function confetti(n = 60) {
+    const bits = ["⭐", "🎉", "👑", "🇲", "✨", "🔥"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.textContent = bits[Math.floor(Math.random() * bits.length)];
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.animationDuration = 2 + Math.random() * 3 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  // Portrait click = blessing
+  const blessings = ["YOU HAVE BEEN BLESSED", "MICAH NODS APPROVINGLY", "+100 LOYALTY POINTS", "MICAH SMILES UPON YOU"];
+  document.getElementById("portrait").addEventListener("click", () => {
+    confetti(30);
+    showPopup("👑 " + blessings[Math.floor(Math.random() * blessings.length)]);
+  });
+
+  // Citizen counter (stored locally)
+  const counterEl = document.getElementById("counter");
+  let citizens = +(localStorage.getItem("micahCitizens") || CONFIG.startingCitizens);
+  counterEl.textContent = citizens.toLocaleString();
+  // Propaganda: the number slowly goes up on its own
+  setInterval(() => {
+    citizens += Math.floor(Math.random() * 3);
+    counterEl.textContent = citizens.toLocaleString();
+  }, 3000);
+
+  const ranks = ["Loyal Peasant", "Royal Cheerleader", "Minister of Snacks", "Grand Hype Officer", "Keeper of the Sacred Pizza", "Supreme Fanboy"];
+  document.getElementById("joinBtn").addEventListener("click", () => {
+    const name = document.getElementById("nameInput").value.trim();
+    if (!name) { showPopup("⚠ The Supreme Leader requires your NAME, citizen."); return; }
+    citizens++;
+    localStorage.setItem("micahCitizens", citizens);
+    counterEl.textContent = citizens.toLocaleString();
+    document.getElementById("cName").textContent = name.toUpperCase();
+    document.getElementById("cNum").textContent = String(citizens).padStart(6, "0");
+    document.getElementById("cRank").textContent = ranks[Math.floor(Math.random() * ranks.length)];
+    document.getElementById("citizenCard").style.display = "block";
+    confetti(100);
+    showPopup("🎉 WELCOME TO " + CONFIG.countryName + ", " + name.toUpperCase() + "!");
+  });
+
+  // Fake "someone just joined" popups
+  const popup = document.getElementById("popup");
+  let popupTimer;
+  function showPopup(msg) {
+    popup.textContent = msg;
+    popup.classList.add("show");
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(() => popup.classList.remove("show"), 3500);
+  }
+  const fakeNames = ["Grandma", "A Very Cool Guy", "Someone in Ohio", "The Mailman", "A Squirrel", "Your Neighbor", "Micah's Mom (again)"];
+  setInterval(() => {
+    const n = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+    showPopup("🔔 " + n + " just pledged allegiance to Micah!");
+  }, 9000);
+</script>
+</body>
+</html>
