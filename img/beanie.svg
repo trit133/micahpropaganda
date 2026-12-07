@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4CFC0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- Beanie main shape -->
+  <ellipse cx="200" cy="280" rx="100" ry="120" fill="#3A3835" stroke="#1C1B19" stroke-width="2"/>
+  
+  <!-- Ribbed texture lines -->
+  <path d="M 120 220 Q 200 210 280 220" fill="none" stroke="#1C1B19" stroke-width="1.5" opacity="0.4"/>
+  <path d="M 115 250 Q 200 240 285 250" fill="none" stroke="#1C1B19" stroke-width="1.5" opacity="0.4"/>
+  <path d="M 110 280 Q 200 270 290 280" fill="none" stroke="#1C1B19" stroke-width="1.5" opacity="0.4"/>
+  <path d="M 115 310 Q 200 300 285 310" fill="none" stroke="#1C1B19" stroke-width="1.5" opacity="0.4"/>
+  <path d="M 120 340 Q 200 330 280 340" fill="none" stroke="#1C1B19" stroke-width="1.5" opacity="0.4"/>
+  
+  <!-- Folded brim -->
+  <path d="M 110 360 Q 110 380 200 385 Q 290 380 290 360 L 290 340 Q 200 350 110 340 Z" 
+        fill="#2A2825" stroke="#1C1B19" stroke-width="2"/>
+  
+  <!-- Top seam -->
+  <ellipse cx="200" cy="180" rx="40" ry="8" fill="none" stroke="#1C1B19" stroke-width="1.5" opacity="0.5"/>
+</svg>

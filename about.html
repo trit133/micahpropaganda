@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Northmade</title>
+  <meta name="description" content="Learn about Northmade's commitment to thoughtful design, organic materials, and fair manufacturing.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="canonical" href="https://northmade.github.io/about.html">
+  
+  <meta property="og:title" content="About — Northmade">
+  <meta property="og:description" content="Learn about Northmade's commitment to thoughtful design, organic materials, and fair manufacturing.">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <h1>About Northmade</h1>
+        <p class="page-subtitle">Thoughtfully made essentials for the modern wardrobe</p>
+      </div>
+      
+      <section class="about-section">
+        <h2>Our Story</h2>
+        <p>Northmade started with a simple question: why does clothing have to be disposable? We believe in pieces that last—not just in construction, but in style. Our collections are built around clean cuts, muted tones, and fabrics that feel as good as they look.</p>
+        <p>Every piece is designed to work together, to layer easily, and to stay relevant season after season. Less noise, more intention.</p>
+      </section>
+      
+      <section class="about-section" id="materials">
+        <h2>Materials</h2>
+        <p>We source certified organic cotton, responsibly harvested merino wool, and recycled fibers. Every material is chosen for its durability, comfort, and minimal environmental impact.</p>
+        <ul>
+          <li><strong>Organic Cotton:</strong> Grown without synthetic pesticides or fertilizers</li>
+          <li><strong>Merino Wool:</strong> Traceable to farms with high animal welfare standards</li>
+          <li><strong>Recycled Polyester:</strong> Made from post-consumer plastic bottles</li>
+          <li><strong>Natural Rubber:</strong> Sustainably harvested for our sneaker soles</li>
+        </ul>
+      </section>
+      
+      <section class="about-section" id="factories">
+        <h2>Factories & Partners</h2>
+        <p>We work exclusively with factories that pay living wages and maintain safe working conditions. We visit every facility regularly and publish our factory list annually.</p>
+        <p>Our partners share our commitment to quality and sustainability. Small batches, fair prices, long-term relationships.</p>
+      </section>
+      
+      <section class="about-section">
+        <h2>Our Values</h2>
+        <div class="values-grid">
+          <div class="value-card">
+            <h3>Quality Over Quantity</h3>
+            <p>Fewer, better pieces. We release small collections and restock what works.</p>
+          </div>
+          <div class="value-card">
+            <h3>Radical Transparency</h3>
+            <p>Open about our materials, factories, and pricing. No greenwashing.</p>
+          </div>
+          <div class="value-card">
+            <h3>Built to Last</h3>
+            <p>365-day returns because we stand behind our products. Repair guides included.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <div id="footer-container"></div>
+  
+  <script src="js/products.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render header and footer
+    document.getElementById('header-container').innerHTML = renderHeader();
+    document.getElementById('footer-container').innerHTML = renderFooter();
+    
+    // Initialize header functionality
+    initHeader();
+    updateCartBadge();
+  </script>
+</body>
+</html>

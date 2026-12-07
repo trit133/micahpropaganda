@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4CFC0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- T-shirt body -->
+  <path d="M 120 180 L 120 380 Q 120 390 130 390 L 270 390 Q 280 390 280 380 L 280 180 Q 280 170 270 165 L 240 155 L 240 140 Q 240 130 230 130 L 170 130 Q 160 130 160 140 L 160 155 L 130 165 Q 120 170 120 180 Z" 
+        fill="#F0EDE6" stroke="#C4BAA8" stroke-width="2"/>
+  
+  <!-- Sleeves -->
+  <path d="M 120 180 Q 90 190 85 220 Q 80 250 95 260 L 120 250 Z" 
+        fill="#F0EDE6" stroke="#C4BAA8" stroke-width="2"/>
+  <path d="M 280 180 Q 310 190 315 220 Q 320 250 305 260 L 280 250 Z" 
+        fill="#F0EDE6" stroke="#C4BAA8" stroke-width="2"/>
+  
+  <!-- Collar -->
+  <ellipse cx="200" cy="140" rx="35" ry="12" fill="none" stroke="#C4BAA8" stroke-width="2"/>
+  
+  <!-- Center seam -->
+  <line x1="200" y1="152" x2="200" y2="390" stroke="#C4BAA8" stroke-width="1" opacity="0.4"/>
+</svg>

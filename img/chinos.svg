@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4CFC0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- Waistband -->
+  <rect x="130" y="120" width="140" height="25" rx="2" fill="#C4BAA8" stroke="#A89F8F" stroke-width="2"/>
+  
+  <!-- Belt loops -->
+  <rect x="145" y="115" width="8" height="35" fill="#A89F8F"/>
+  <rect x="195" y="115" width="8" height="35" fill="#A89F8F"/>
+  <rect x="245" y="115" width="8" height="35" fill="#A89F8F"/>
+  
+  <!-- Left leg -->
+  <path d="M 130 145 L 125 420 Q 125 425 130 425 L 185 425 Q 190 425 190 420 L 195 145 Z" 
+        fill="#C4BAA8" stroke="#A89F8F" stroke-width="2"/>
+  
+  <!-- Right leg -->
+  <path d="M 205 145 L 210 420 Q 210 425 215 425 L 270 425 Q 275 425 275 420 L 270 145 Z" 
+        fill="#C4BAA8" stroke="#A89F8F" stroke-width="2"/>
+  
+  <!-- Center seam -->
+  <line x1="200" y1="145" x2="200" y2="200" stroke="#A89F8F" stroke-width="1.5"/>
+  
+  <!-- Front pockets -->
+  <path d="M 145 160 L 140 200 Q 140 205 145 205 L 170 205" 
+        fill="none" stroke="#A89F8F" stroke-width="1.5"/>
+  <path d="M 255 160 L 260 200 Q 260 205 255 205 L 230 205" 
+        fill="none" stroke="#A89F8F" stroke-width="1.5"/>
+  
+  <!-- Button -->
+  <circle cx="200" cy="132" r="4" fill="#A89F8F"/>
+</svg>

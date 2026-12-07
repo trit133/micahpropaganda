@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4CFC0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- Shirt body -->
+  <path d="M 120 150 L 120 380 Q 120 390 130 390 L 270 390 Q 280 390 280 380 L 280 150 Q 280 140 270 135 L 240 125 L 240 110 Q 240 100 230 100 L 170 100 Q 160 100 160 110 L 160 125 L 130 135 Q 120 140 120 150 Z" 
+        fill="#FAFAF8" stroke="#C4BAA8" stroke-width="2"/>
+  
+  <!-- Collar -->
+  <path d="M 160 125 L 175 145 L 200 140 L 225 145 L 240 125" 
+        fill="#FAFAF8" stroke="#C4BAA8" stroke-width="2"/>
+  
+  <!-- Sleeves -->
+  <path d="M 120 150 Q 90 160 85 190 Q 80 220 95 235 L 120 220 Z" 
+        fill="#FAFAF8" stroke="#C4BAA8" stroke-width="2"/>
+  <path d="M 280 150 Q 310 160 315 190 Q 320 220 305 235 L 280 220 Z" 
+        fill="#FAFAF8" stroke="#C4BAA8" stroke-width="2"/>
+  
+  <!-- Button placket -->
+  <line x1="200" y1="140" x2="200" y2="390" stroke="#C4BAA8" stroke-width="1.5"/>
+  
+  <!-- Buttons -->
+  <circle cx="200" cy="170" r="3" fill="#C4BAA8"/>
+  <circle cx="200" cy="220" r="3" fill="#C4BAA8"/>
+  <circle cx="200" cy="270" r="3" fill="#C4BAA8"/>
+  <circle cx="200" cy="320" r="3" fill="#C4BAA8"/>
+  <circle cx="200" cy="370" r="3" fill="#C4BAA8"/>
+  
+  <!-- Chest pocket -->
+  <rect x="220" y="180" width="35" height="40" rx="2" fill="none" stroke="#C4BAA8" stroke-width="1.5"/>
+</svg>

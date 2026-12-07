@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4CFC0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- Left sneaker -->
+  <g transform="translate(80, 200)">
+    <!-- Sole -->
+    <path d="M 20 180 Q 15 185 15 195 L 15 210 Q 15 220 25 220 L 135 220 Q 145 220 145 210 L 145 195 Q 145 185 140 180 Z" 
+          fill="#1C1B19" stroke="#0F0E0D" stroke-width="2"/>
+    
+    <!-- Upper -->
+    <path d="M 25 180 Q 20 140 30 110 Q 40 80 70 70 Q 100 65 120 75 Q 135 85 140 110 L 140 180 Z" 
+          fill="#FAFAF8" stroke="#C4BAA8" stroke-width="2"/>
+    
+    <!-- Toe cap -->
+    <path d="M 25 180 Q 20 160 25 140 Q 35 125 50 120 L 50 180 Z" 
+          fill="#F0EDE6" stroke="#C4BAA8" stroke-width="1.5"/>
+    
+    <!-- Laces -->
+    <line x1="60" y1="100" x2="100" y2="105" stroke="#1C1B19" stroke-width="2"/>
+    <line x1="60" y1="115" x2="100" y2="120" stroke="#1C1B19" stroke-width="2"/>
+    <line x1="60" y1="130" x2="100" y2="135" stroke="#1C1B19" stroke-width="2"/>
+    
+    <!-- Tongue -->
+    <path d="M 70 90 Q 75 85 85 85 Q 95 85 100 90 L 100 140 Q 95 145 85 145 Q 75 145 70 140 Z" 
+          fill="#F0EDE6" stroke="#C4BAA8" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Right sneaker (slightly offset) -->
+  <g transform="translate(180, 220)">
+    <!-- Sole -->
+    <path d="M 20 180 Q 15 185 15 195 L 15 210 Q 15 220 25 220 L 135 220 Q 145 220 145 210 L 145 195 Q 145 185 140 180 Z" 
+          fill="#1C1B19" stroke="#0F0E0D" stroke-width="2"/>
+    
+    <!-- Upper -->
+    <path d="M 25 180 Q 20 140 30 110 Q 40 80 70 70 Q 100 65 120 75 Q 135 85 140 110 L 140 180 Z" 
+          fill="#FAFAF8" stroke="#C4BAA8" stroke-width="2"/>
+    
+    <!-- Toe cap -->
+    <path d="M 25 180 Q 20 160 25 140 Q 35 125 50 120 L 50 180 Z" 
+          fill="#F0EDE6" stroke="#C4BAA8" stroke-width="1.5"/>
+    
+    <!-- Laces -->
+    <line x1="60" y1="100" x2="100" y2="105" stroke="#1C1B19" stroke-width="2"/>
+    <line x1="60" y1="115" x2="100" y2="120" stroke="#1C1B19" stroke-width="2"/>
+    <line x1="60" y1="130" x2="100" y2="135" stroke="#1C1B19" stroke-width="2"/>
+    
+    <!-- Tongue -->
+    <path d="M 70 90 Q 75 85 85 85 Q 95 85 100 90 L 100 140 Q 95 145 85 145 Q 75 145 70 140 Z" 
+          fill="#F0EDE6" stroke="#C4BAA8" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4CFC0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- Waistband -->
+  <rect x="140" y="140" width="120" height="18" rx="2" fill="#C4BAA8" stroke="#A89F8F" stroke-width="2"/>
+  
+  <!-- Skirt body (A-line, pleated) -->
+  <path d="M 140 158 L 110 420 Q 110 425 115 425 L 285 425 Q 290 425 290 420 L 260 158 Z" 
+        fill="#C4BAA8" stroke="#A89F8F" stroke-width="2"/>
+  
+  <!-- Pleat lines -->
+  <line x1="155" y1="158" x2="135" y2="425" stroke="#A89F8F" stroke-width="1.5" opacity="0.6"/>
+  <line x1="175" y1="158" x2="165" y2="425" stroke="#A89F8F" stroke-width="1.5" opacity="0.6"/>
+  <line x1="200" y1="158" x2="200" y2="425" stroke="#A89F8F" stroke-width="1.5" opacity="0.6"/>
+  <line x1="225" y1="158" x2="235" y2="425" stroke="#A89F8F" stroke-width="1.5" opacity="0.6"/>
+  <line x1="245" y1="158" x2="265" y2="425" stroke="#A89F8F" stroke-width="1.5" opacity="0.6"/>
+  
+  <!-- Button closure -->
+  <circle cx="200" cy="149" r="3" fill="#A89F8F"/>
+</svg>

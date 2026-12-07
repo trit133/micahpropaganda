@@ -1,907 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Northmade — Minimal Essentials</title>
-<meta name="description" content="Clean cuts, muted tones, everyday basics. Thoughtfully made clothing for the modern wardrobe.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --primary: #0F172A;
-    --on-primary: #FFFFFF;
-    --secondary: #64748B;
-    --accent: #3B82F6;
-    --background: #FAFAFA;
-    --foreground: #0F172A;
-    --muted: #F1F5F9;
-    --muted-fg: #64748B;
-    --border: #E2E8F0;
-    --destructive: #DC2626;
-    --ring: #3B82F6;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--background);
-    color: var(--foreground);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ============ HEADER ============ */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--background);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(8px);
-  }
-
-  nav {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 20px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logo {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    color: var(--foreground);
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    align-items: center;
-  }
-
-  .nav-links a {
-    color: var(--foreground);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 400;
-    transition: color 200ms ease;
-  }
-
-  .nav-links a:hover {
-    color: var(--primary);
-  }
-
-  .cart-btn {
-    position: relative;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--foreground);
-    transition: color 200ms ease;
-  }
-
-  .cart-btn:hover { color: var(--primary); }
-
-  .cart-badge {
-    position: absolute;
-    top: 0;
-    right: -8px;
-    background: var(--primary);
-    color: var(--on-primary);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: 10px;
-    min-width: 18px;
-    text-align: center;
-  }
-
-  /* ============ HERO ============ */
-  .hero {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 120px 24px 100px;
-    text-align: center;
-  }
-
-  .hero h1 {
-    font-size: clamp(48px, 7vw, 80px);
-    font-weight: 200;
-    letter-spacing: -2px;
-    line-height: 1.05;
-    margin-bottom: 28px;
-    color: var(--foreground);
-    background: linear-gradient(135deg, var(--foreground) 0%, var(--accent) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero p {
-    font-size: 20px;
-    color: var(--muted-fg);
-    max-width: 640px;
-    margin: 0 auto 48px;
-    font-weight: 400;
-    line-height: 1.7;
-  }
-
-  .hero-stats {
-    display: flex;
-    justify-content: center;
-    gap: 64px;
-    margin-top: 64px;
-    flex-wrap: wrap;
-  }
-
-  .hero-stat {
-    text-align: center;
-  }
-
-  .hero-stat-number {
-    font-size: 36px;
-    font-weight: 300;
-    color: var(--accent);
-    letter-spacing: -1px;
-  }
-
-  .hero-stat-label {
-    font-size: 13px;
-    color: var(--muted-fg);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 4px;
-  }
-
-  .btn {
-    display: inline-block;
-    background: var(--foreground);
-    color: var(--on-primary);
-    padding: 16px 40px;
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
-    border-radius: 8px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    transform: translate(-50%, -50%);
-    transition: width 400ms ease, height 400ms ease;
-  }
-
-  .btn span {
-    position: relative;
-    z-index: 1;
-  }
-
-  .btn:hover::before {
-    width: 300px;
-    height: 300px;
-  }
-
-  .btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
-  }
-
-  .btn:active { transform: translateY(-1px); }
-
-  /* ============ PRODUCT GRID ============ */
-  .products {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 80px 24px;
-  }
-
-  .section-title {
-    font-size: 40px;
-    font-weight: 200;
-    letter-spacing: -1px;
-    margin-bottom: 16px;
-    text-align: center;
-  }
-
-  .section-subtitle {
-    font-size: 17px;
-    color: var(--muted-fg);
-    text-align: center;
-    margin-bottom: 56px;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 32px;
-  }
-
-  .product-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    position: relative;
-  }
-
-  .product-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 300ms ease;
-  }
-
-  .product-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-  }
-
-  .product-card:hover::after {
-    opacity: 1;
-  }
-
-  .product-image {
-    width: 100%;
-    aspect-ratio: 3/4;
-    background: linear-gradient(135deg, var(--muted) 0%, #E8EEF5 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 56px;
-    color: var(--muted-fg);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .product-image::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
-    transform: rotate(45deg) translateY(-100%);
-    transition: transform 600ms ease;
-  }
-
-  .product-card:hover .product-image::before {
-    transform: rotate(45deg) translateY(100%);
-  }
-
-  .product-info {
-    padding: 24px;
-  }
-
-  .product-name {
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    color: var(--foreground);
-    letter-spacing: -0.3px;
-  }
-
-  .product-price {
-    font-size: 17px;
-    font-weight: 400;
-    color: var(--accent);
-    margin-bottom: 18px;
-  }
-
-  .add-cart-btn {
-    width: 100%;
-    background: var(--foreground);
-    color: var(--on-primary);
-    border: none;
-    padding: 13px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: all 250ms ease;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .add-cart-btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    transform: translate(-50%, -50%);
-    transition: width 350ms ease, height 350ms ease;
-  }
-
-  .add-cart-btn span {
-    position: relative;
-    z-index: 1;
-  }
-
-  .add-cart-btn:hover::before {
-    width: 250px;
-    height: 250px;
-  }
-
-  .add-cart-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
-  }
-
-  .add-cart-btn:active {
-    transform: translateY(0);
-  }
-
-  /* ============ ABOUT ============ */
-  .about {
-    background: linear-gradient(180deg, white 0%, var(--muted) 100%);
-    padding: 120px 24px;
-    margin-top: 100px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .about::before {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  .about-content {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .about h2 {
-    font-size: 42px;
-    font-weight: 200;
-    letter-spacing: -1px;
-    margin-bottom: 28px;
-  }
-
-  .about p {
-    font-size: 18px;
-    color: var(--muted-fg);
-    line-height: 1.8;
-    margin-bottom: 20px;
-  }
-
-  /* ============ FOOTER ============ */
-  footer {
-    background: var(--foreground);
-    color: var(--muted);
-    padding: 80px 24px 40px;
-    margin-top: 100px;
-    position: relative;
-  }
-
-  footer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
-  }
-
-  .footer-content {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 48px;
-    margin-bottom: 40px;
-  }
-
-  .footer-section h3 {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 16px;
-    color: white;
-  }
-
-  .footer-section a {
-    display: block;
-    color: var(--muted-fg);
-    text-decoration: none;
-    font-size: 14px;
-    margin-bottom: 12px;
-    transition: color 200ms ease;
-  }
-
-  .footer-section a:hover { color: white; }
-
-  .footer-bottom {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding-top: 40px;
-    border-top: 1px solid #334155;
-    text-align: center;
-    font-size: 13px;
-    color: var(--muted-fg);
-  }
-
-  /* ============ CART MODAL ============ */
-  .cart-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 100%;
-    max-width: 420px;
-    height: 100vh;
-    background: white;
-    box-shadow: -4px 0 24px rgba(0,0,0,0.12);
-    z-index: 1000;
-    overflow-y: auto;
-  }
-
-  .cart-modal.open { display: block; }
-
-  .cart-header {
-    position: sticky;
-    top: 0;
-    background: white;
-    padding: 24px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .cart-header h2 {
-    font-size: 20px;
-    font-weight: 600;
-  }
-
-  .close-cart {
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: var(--muted-fg);
-    padding: 4px;
-  }
-
-  .cart-items {
-    padding: 24px;
-  }
-
-  .cart-item {
-    display: flex;
-    gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .cart-item-image {
-    width: 80px;
-    height: 100px;
-    background: var(--muted);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    flex-shrink: 0;
-  }
-
-  .cart-item-info {
-    flex: 1;
-  }
-
-  .cart-item-name {
-    font-size: 15px;
-    font-weight: 500;
-    margin-bottom: 4px;
-  }
-
-  .cart-item-price {
-    font-size: 14px;
-    color: var(--muted-fg);
-    margin-bottom: 8px;
-  }
-
-  .remove-item {
-    background: none;
-    border: none;
-    color: var(--destructive);
-    font-size: 13px;
-    cursor: pointer;
-    padding: 0;
-    text-decoration: underline;
-  }
-
-  .cart-footer {
-    padding: 24px;
-    border-top: 1px solid var(--border);
-    position: sticky;
-    bottom: 0;
-    background: white;
-  }
-
-  .cart-total {
-    display: flex;
-    justify-content: space-between;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-
-  .checkout-btn {
-    width: 100%;
-    background: var(--foreground);
-    color: var(--on-primary);
-    border: none;
-    padding: 14px;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: background 200ms ease;
-  }
-
-  .checkout-btn:hover { background: var(--primary); }
-
-  .overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.4);
-    z-index: 999;
-  }
-
-  .overlay.open { display: block; }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 768px) {
-    .nav-links { gap: 20px; }
-    .nav-links a { font-size: 14px; }
-    .hero { padding: 80px 24px 60px; }
-    .product-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
-    .cart-modal { max-width: 100%; }
-  }
-
-  /* ============ ANIMATIONS ============ */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .hero h1,
-  .hero p,
-  .hero .btn,
-  .hero-stat {
-    animation: fadeInUp 800ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
-  }
-
-  .hero h1 { animation-delay: 100ms; }
-  .hero p { animation-delay: 200ms; }
-  .hero .btn { animation-delay: 300ms; }
-  .hero-stat:nth-child(1) { animation-delay: 400ms; }
-  .hero-stat:nth-child(2) { animation-delay: 500ms; }
-  .hero-stat:nth-child(3) { animation-delay: 600ms; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northmade — Thoughtfully Made Essentials</title>
+  <meta name="description" content="Clean cuts, muted tones, everyday basics. Thoughtfully made clothing for the modern wardrobe. Free shipping over $75.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="canonical" href="https://northmade.github.io/index.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Northmade — Thoughtfully Made Essentials">
+  <meta property="og:description" content="Clean cuts, muted tones, everyday basics. Thoughtfully made clothing for the modern wardrobe.">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- JSON-LD Organization schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Northmade",
+    "description": "Thoughtfully made clothing essentials",
+    "url": "https://northmade.github.io",
+    "logo": "https://northmade.github.io/favicon.svg"
+  }
+  </script>
 </head>
 <body>
+  <div id="header-container"></div>
+  
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Thoughtfully made essentials for everyday wear</h1>
+        <p>Clean cuts, muted tones, and pieces designed to last. Less noise, more intention.</p>
+        <a href="shop.html" class="btn btn-primary">Shop Collection</a>
+      </div>
+    </section>
 
-<header>
-  <nav>
-    <div class="logo">Northmade</div>
-    <div class="nav-links">
-      <a href="#products">Shop</a>
-      <a href="#about">About</a>
-      <button class="cart-btn" onclick="toggleCart()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        Cart
-        <span class="cart-badge" id="cartBadge">0</span>
-      </button>
-    </div>
-  </nav>
-</header>
-
-<section class="hero">
-  <h1>Minimal essentials for everyday wear</h1>
-  <p>Clean cuts, muted tones, and thoughtfully made pieces designed to last. Less noise, more intention.</p>
-  <a href="#products" class="btn"><span>Browse Collection</span></a>
-  <div class="hero-stats">
-    <div class="hero-stat">
-      <div class="hero-stat-number">100%</div>
-      <div class="hero-stat-label">Organic Cotton</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-number">5000+</div>
-      <div class="hero-stat-label">Happy Customers</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-number">Free</div>
-      <div class="hero-stat-label">Shipping Over $75</div>
-    </div>
-  </div>
-</section>
-
-<section class="products" id="products">
-  <h2 class="section-title">The Collection</h2>
-  <p class="section-subtitle">Thoughtfully designed pieces that work together. Built to last, made to be worn.</p>
-  <div class="product-grid" id="productGrid"></div>
-</section>
-
-<section class="about" id="about">
-  <div class="about-content">
-    <h2>About Northmade</h2>
-    <p>We believe in clothing that works as hard as you do. No fast fashion, no trends that fade—just well-made essentials in neutral tones that pair with everything.</p>
-    <p>Every piece is designed to be versatile, comfortable, and built to withstand years of wear. Because the best wardrobe is the one you don't have to think about.</p>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-content">
-    <div class="footer-section">
-      <h3>Shop</h3>
-      <a href="#products">All Products</a>
-      <a href="#products">New Arrivals</a>
-      <a href="#products">Best Sellers</a>
-    </div>
-    <div class="footer-section">
-      <h3>About</h3>
-      <a href="#about">Our Story</a>
-      <a href="#about">Sustainability</a>
-      <a href="#about">Contact</a>
-    </div>
-    <div class="footer-section">
-      <h3>Help</h3>
-      <a href="#about">Shipping</a>
-      <a href="#about">Returns</a>
-      <a href="#about">Size Guide</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    © 2026 Northmade. All rights reserved.
-  </div>
-</footer>
-
-<div class="overlay" id="overlay" onclick="toggleCart()"></div>
-<div class="cart-modal" id="cartModal">
-  <div class="cart-header">
-    <h2>Your Cart</h2>
-    <button class="close-cart" onclick="toggleCart()">×</button>
-  </div>
-  <div class="cart-items" id="cartItems">
-    <p style="color: var(--muted-fg); text-align: center; padding: 40px 0;">Your cart is empty</p>
-  </div>
-  <div class="cart-footer">
-    <div class="cart-total">
-      <span>Total</span>
-      <span id="cartTotal">$0.00</span>
-    </div>
-    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
-  </div>
-</div>
-
-<script>
-  // Product data
-  const products = [
-    { id: 1, name: "Essential Crew Tee", price: 38, emoji: "👕" },
-    { id: 2, name: "Relaxed Fit Hoodie", price: 68, emoji: "🧥" },
-    { id: 3, name: "Tapered Chino Pants", price: 88, emoji: "👖" },
-    { id: 4, name: "Oversized Button Shirt", price: 72, emoji: "👔" },
-    { id: 5, name: "Ribbed Knit Beanie", price: 28, emoji: "🧢" },
-    { id: 6, name: "Classic Canvas Sneakers", price: 95, emoji: "👟" },
-    { id: 7, name: "Lightweight Field Jacket", price: 148, emoji: "🧥" },
-    { id: 8, name: "Merino Wool Socks (3-pack)", price: 42, emoji: "🧦" }
-  ];
-
-  let cart = [];
-
-  // Render products
-  function renderProducts() {
-    const grid = document.getElementById('productGrid');
-    grid.innerHTML = products.map(p => `
-      <div class="product-card">
-        <div class="product-image">${p.emoji}</div>
-        <div class="product-info">
-          <div class="product-name">${p.name}</div>
-          <div class="product-price">$${p.price.toFixed(2)}</div>
-          <button class="add-cart-btn" onclick="addToCart(${p.id})"><span>Add to Cart</span></button>
+    <!-- Categories -->
+    <section class="categories">
+      <div class="container">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+          <a href="shop.html?category=tees" class="category-card">
+            <div class="category-image">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#E8E4D8"/>
+                <path d="M 60 60 L 70 50 L 130 50 L 140 60 L 140 70 L 130 70 L 130 150 L 70 150 L 70 70 L 60 70 Z" fill="#6B7C5E" stroke="#1C1B19" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Tees</h3>
+          </a>
+          <a href="shop.html?category=trousers" class="category-card">
+            <div class="category-image">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#E8E4D8"/>
+                <path d="M 70 50 L 130 50 L 130 70 L 125 70 L 125 160 L 110 160 L 110 90 L 90 90 L 90 160 L 75 160 L 75 70 L 70 70 Z" fill="#B5856F" stroke="#1C1B19" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Trousers</h3>
+          </a>
+          <a href="shop.html?category=outerwear" class="category-card">
+            <div class="category-image">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#E8E4D8"/>
+                <path d="M 60 70 L 65 60 L 75 55 L 85 55 L 90 60 L 95 65 L 105 65 L 110 60 L 115 55 L 125 55 L 135 60 L 140 70 L 140 155 L 60 155 Z" fill="#3A3835" stroke="#1C1B19" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Outerwear</h3>
+          </a>
+          <a href="shop.html?category=knitwear" class="category-card">
+            <div class="category-image">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#E8E4D8"/>
+                <path d="M 60 70 L 65 60 L 75 55 L 85 55 L 90 60 L 95 65 L 105 65 L 110 60 L 115 55 L 125 55 L 135 60 L 140 70 L 140 155 L 60 155 Z" fill="#C4BAA8" stroke="#1C1B19" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Knitwear</h3>
+          </a>
         </div>
       </div>
-    `).join('');
-  }
+    </section>
 
-  // Cart functions
-  function addToCart(id) {
-    const product = products.find(p => p.id === id);
-    cart.push(product);
-    updateCart();
-    showNotification(`${product.name} added to cart`);
-  }
+    <!-- New Arrivals -->
+    <section class="new-arrivals">
+      <div class="container">
+        <h2>New Arrivals</h2>
+        <div class="product-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
 
-  function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCart();
-  }
-
-  function updateCart() {
-    const badge = document.getElementById('cartBadge');
-    const cartItems = document.getElementById('cartItems');
-    const cartTotal = document.getElementById('cartTotal');
-
-    badge.textContent = cart.length;
-
-    if (cart.length === 0) {
-      cartItems.innerHTML = '<p style="color: var(--muted-fg); text-align: center; padding: 40px 0;">Your cart is empty</p>';
-      cartTotal.textContent = '$0.00';
-      return;
-    }
-
-    cartItems.innerHTML = cart.map((item, index) => `
-      <div class="cart-item">
-        <div class="cart-item-image">${item.emoji}</div>
-        <div class="cart-item-info">
-          <div class="cart-item-name">${item.name}</div>
-          <div class="cart-item-price">$${item.price.toFixed(2)}</div>
-          <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+    <!-- Values Strip -->
+    <section class="values-strip">
+      <div class="container">
+        <div class="values-grid">
+          <div class="value-item">
+            <h3>Organic Materials</h3>
+            <p>Certified organic cotton, merino wool, and recycled fibers</p>
+          </div>
+          <div class="value-item">
+            <h3>Fair Factories</h3>
+            <p>Living wages and safe conditions in every facility</p>
+          </div>
+          <div class="value-item">
+            <h3>365-Day Returns</h3>
+            <p>Wear it for a year. If you don't love it, return it.</p>
+          </div>
         </div>
       </div>
-    `).join('');
+    </section>
 
-    const total = cart.reduce((sum, item) => sum + item.price, 0);
-    cartTotal.textContent = `$${total.toFixed(2)}`;
-  }
-
-  function toggleCart() {
-    const modal = document.getElementById('cartModal');
-    const overlay = document.getElementById('overlay');
-    modal.classList.toggle('open');
-    overlay.classList.toggle('open');
-  }
-
-  function checkout() {
-    if (cart.length === 0) {
-      showNotification('Your cart is empty');
-      return;
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container">
+        <h2>Stay in the loop</h2>
+        <p>New arrivals, restocks, and occasional thoughts on slow fashion.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="your@email.com" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p id="newsletterMessage" class="newsletter-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  
+  <div id="footer-container"></div>
+  
+  <script src="js/products.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render header and footer
+    document.getElementById('header-container').innerHTML = renderHeader();
+    document.getElementById('footer-container').innerHTML = renderFooter();
+    
+    // Initialize header functionality
+    initHeader();
+    updateCartBadge();
+    
+    // Render new arrivals
+    const newArrivals = PRODUCTS.filter(p => p.isNew).slice(0, 4);
+    const newArrivalsGrid = document.getElementById('newArrivalsGrid');
+    if (newArrivalsGrid && newArrivals.length > 0) {
+      newArrivalsGrid.innerHTML = newArrivals.map(renderProductCard).join('');
     }
-    showNotification('Checkout is not available in demo mode');
-  }
-
-  function showNotification(message) {
-    const notif = document.createElement('div');
-    notif.style.cssText = `
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--foreground);
-      color: white;
-      padding: 16px 24px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      z-index: 2000;
-      animation: slideIn 300ms ease;
-    `;
-    notif.textContent = message;
-    document.body.appendChild(notif);
-
-    setTimeout(() => {
-      notif.style.animation = 'slideOut 300ms ease';
-      setTimeout(() => notif.remove(), 300);
-    }, 2500);
-  }
-
-  // Add animation keyframes
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes slideIn {
-      from { transform: translateX(400px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+    
+    // Newsletter form
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterMessage = document.getElementById('newsletterMessage');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value;
+        if (email) {
+          newsletterMessage.textContent = 'Thanks for subscribing!';
+          newsletterMessage.className = 'newsletter-message success';
+          newsletterForm.reset();
+          setTimeout(() => {
+            newsletterMessage.textContent = '';
+            newsletterMessage.className = 'newsletter-message';
+          }, 3000);
+        }
+      });
     }
-    @keyframes slideOut {
-      from { transform: translateX(0); opacity: 1; }
-      to { transform: translateX(400px); opacity: 0; }
-    }
-  `;
-  document.head.appendChild(style);
-
-  // Initialize
-  renderProducts();
-
-  // Scroll animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, observerOptions);
-
-  // Observe product cards
-  document.querySelectorAll('.product-card').forEach((card, index) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = `opacity 600ms ease ${index * 50}ms, transform 600ms ease ${index * 50}ms`;
-    observer.observe(card);
-  });
-
-  // Observe sections
-  document.querySelectorAll('.about-content, .section-title, .section-subtitle').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 600ms ease, transform 600ms ease';
-    observer.observe(el);
-  });
-</script>
-
+  </script>
 </body>
 </html>

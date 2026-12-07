@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Northmade</title>
+  <meta name="description" content="Product details and purchasing.">
+  <meta name="theme-color" content="#F6F4EF">
+  
+  <meta property="og:title" content="Product — Northmade">
+  <meta property="og:description" content="Product details and purchasing.">
+  <meta property="og:type" content="product">
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  
+  <main id="main">
+    <div class="container">
+      <div id="productContent"></div>
+      <div id="productNotFound" style="display:none" class="not-found">
+        <h1>Product Not Found</h1>
+        <p>Sorry, we couldn't find the product you're looking for.</p>
+        <a href="shop.html" class="btn btn-primary">Back to Shop</a>
+      </div>
+    </div>
+  </main>
+  
+  <div id="footer-container"></div>
+  
+  <script src="js/products.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render header and footer
+    document.getElementById('header-container').innerHTML = renderHeader();
+    document.getElementById('footer-container').innerHTML = renderFooter();
+    
+    // Initialize header functionality
+    initHeader();
+    updateCartBadge();
+    
+    // Product page logic
+    function getProductFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      return id ? getProductById(id) : null;
+    }
+    
+    function renderProduct() {
+      const product = getProductFromURL();
+      const contentDiv = document.getElementById('productContent');
+      const notFoundDiv = document.getElementById('productNotFound');
+      
+      if (!product) {
+        contentDiv.style.display = 'none';
+        notFoundDiv.style.display = 'block';
+        return;
+      }
+      
+      contentDiv.style.display = 'block';
+      notFoundDiv.style.display = 'none';
+      
+      // Add JSON-LD Product schema
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": product.name,
+        "description": product.materials,
+        "image": `https://northmade.github.io/img/${product.svg}.svg`,
+        "brand": {
+          "@type": "Brand",
+          "name": "Northmade"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": product.price,
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": product.rating,
+          "reviewCount": product.reviewCount
+        }
+      };
+      
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(jsonLd);
+      document.head.appendChild(script);
+      
+      const primaryColor = product.colorways[0];
+      const svgMarkup = garmentSVG(product.svg, primaryColor.hex);
+      
+      contentDiv.innerHTML = `
+        <div class="product-detail">
+          <div class="product-gallery">
+            <div class="product-main-image" id="mainImage">
+              ${svgMarkup}
+            </div>
+            <div class="product-thumbnails">
+              ${product.colorways.map((c, idx) => `
+                <button class="thumbnail ${idx === 0 ? 'active' : ''}" 
+                        onclick="changeColor(${idx})" 
+                        aria-label="View ${c.name} colorway">
+                  ${garmentSVG(product.svg, c.hex)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="product-info-panel">
+            ${product.isNew ? '<span class="badge">New</span>' : ''}
+            <h1 class="product-title">${product.name}</h1>
+            <div class="product-rating">
+              <span class="stars">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</span>
+              <span class="review-count">${product.rating} (${product.reviewCount} reviews)</span>
+            </div>
+            <div class="product-price-large">${formatPrice(product.price)}</div>
+            
+            <div class="product-section">
+              <h3>Color: <span id="selectedColorName">${primaryColor.name}</span></h3>
+              <div class="color-swatches">
+                ${product.colorways.map((c, idx) => `
+                  <button class="color-swatch ${idx === 0 ? 'active' : ''}" 
+                          style="background:${c.hex}" 
+                          onclick="changeColor(${idx})"
+                          aria-label="Select ${c.name}"
+                          title="${c.name}">
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div class="product-section">
+              <h3>Size</h3>
+              <div class="size-selector">
+                ${product.sizes.map(s => `
+                  <button class="size-btn ${s.soldOut ? 'sold-out' : ''}" 
+                          ${s.soldOut ? 'disabled' : ''} 
+                          onclick="selectSize('${s.size}')"
+                          aria-label="Select size ${s.size}">
+                    ${s.size}
+                  </button>
+                `).join('')}
+              </div>
+              <button class="size-guide-link" onclick="openSizeGuide()">Size Guide</button>
+            </div>
+            
+            <div class="quantity-section">
+              <label for="quantity">Quantity</label>
+              <div class="quantity-control">
+                <button onclick="updateQty(-1)" aria-label="Decrease quantity">−</button>
+                <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                <button onclick="updateQty(1)" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            
+            <button class="btn btn-primary btn-block" id="addToBagBtn" onclick="addToBag()" disabled>
+              Select a size to continue
+            </button>
+            
+            <div class="product-accordions">
+              <details class="accordion">
+                <summary>Shipping & Returns</summary>
+                <div class="accordion-content">
+                  <p>Free shipping on orders over $75. Standard shipping 3-5 business days.</p>
+                  <p>365-day returns. Items must be unworn with tags attached.</p>
+                </div>
+              </details>
+              
+              <details class="accordion">
+                <summary>Materials & Care</summary>
+                <div class="accordion-content">
+                  <p><strong>Materials:</strong> ${product.materials}</p>
+                  <p><strong>Care:</strong> ${product.care}</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        
+        <section class="related-products">
+          <h2>You May Also Like</h2>
+          <div class="product-grid" id="relatedProducts"></div>
+        </section>
+      `;
+      
+      // Render related products
+      const related = PRODUCTS.filter(p => p.id !== product.id && p.category === product.category).slice(0, 4);
+      const relatedGrid = document.getElementById('relatedProducts');
+      if (relatedGrid && related.length > 0) {
+        relatedGrid.innerHTML = related.map(renderProductCard).join('');
+      }
+      
+      // Initialize product state
+      window.currentProduct = product;
+      window.selectedColorIndex = 0;
+      window.selectedSize = null;
+    }
+    
+    function changeColor(index) {
+      const product = window.currentProduct;
+      const colorway = product.colorways[index];
+      const mainImage = document.getElementById('mainImage');
+      const colorName = document.getElementById('selectedColorName');
+      
+      if (mainImage) {
+        mainImage.innerHTML = garmentSVG(product.svg, colorway.hex);
+      }
+      if (colorName) {
+        colorName.textContent = colorway.name;
+      }
+      
+      window.selectedColorIndex = index;
+      
+      // Update active states
+      document.querySelectorAll('.color-swatch').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+      document.querySelectorAll('.thumbnail').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === index);
+      });
+    }
+    
+    function selectSize(size) {
+      window.selectedSize = size;
+      const btn = document.getElementById('addToBagBtn');
+      
+      document.querySelectorAll('.size-btn').forEach(b => {
+        b.classList.toggle('selected', b.textContent.trim() === size);
+      });
+      
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Add to Bag';
+      }
+    }
+    
+    function updateQty(delta) {
+      const input = document.getElementById('quantity');
+      let value = parseInt(input.value) + delta;
+      value = Math.max(1, Math.min(10, value));
+      input.value = value;
+    }
+    
+    function addToBag() {
+      const product = window.currentProduct;
+      const colorway = product.colorways[window.selectedColorIndex];
+      const quantity = parseInt(document.getElementById('quantity').value);
+      
+      addToCart(product.id, window.selectedSize, colorway.name, quantity);
+      showNotification(`${product.name} added to bag`);
+    }
+    
+    function openSizeGuide() {
+      alert('Size guide coming soon');
+    }
+    
+    // Initial render
+    renderProduct();
+  </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Northmade</title>
+  <meta name="description" content="Browse our full collection of thoughtfully made essentials. Tees, trousers, outerwear, knitwear and accessories.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="canonical" href="https://northmade.github.io/shop.html">
+  
+  <meta property="og:title" content="Shop — Northmade">
+  <meta property="og:description" content="Browse our full collection of thoughtfully made essentials.">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <h1>Shop All</h1>
+        <p class="page-subtitle">Thoughtfully made essentials in muted tones</p>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filters">
+          <div class="filter-group">
+            <h3 class="filter-title">Category</h3>
+            <div class="filter-options">
+              <label><input type="checkbox" name="category" value="tees"> Tees</label>
+              <label><input type="checkbox" name="category" value="sweatshirts"> Sweatshirts</label>
+              <label><input type="checkbox" name="category" value="shirts"> Shirts</label>
+              <label><input type="checkbox" name="category" value="trousers"> Trousers</label>
+              <label><input type="checkbox" name="category" value="outerwear"> Outerwear</label>
+              <label><input type="checkbox" name="category" value="knitwear"> Knitwear</label>
+              <label><input type="checkbox" name="category" value="accessories"> Accessories</label>
+              <label><input type="checkbox" name="category" value="footwear"> Footwear</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Gender</h3>
+            <div class="filter-options">
+              <label><input type="checkbox" name="gender" value="men"> Men</label>
+              <label><input type="checkbox" name="gender" value="women"> Women</label>
+              <label><input type="checkbox" name="gender" value="unisex"> Unisex</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Size</h3>
+            <div class="filter-options">
+              <label><input type="checkbox" name="size" value="XS"> XS</label>
+              <label><input type="checkbox" name="size" value="S"> S</label>
+              <label><input type="checkbox" name="size" value="M"> M</label>
+              <label><input type="checkbox" name="size" value="L"> L</label>
+              <label><input type="checkbox" name="size" value="XL"> XL</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Color</h3>
+            <div class="filter-options">
+              <label><input type="checkbox" name="color" value="Bone"> Bone</label>
+              <label><input type="checkbox" name="color" value="Olive"> Olive</label>
+              <label><input type="checkbox" name="color" value="Charcoal"> Charcoal</label>
+              <label><input type="checkbox" name="color" value="Oat"> Oat</label>
+              <label><input type="checkbox" name="color" value="Clay"> Clay</label>
+              <label><input type="checkbox" name="color" value="Slate"> Slate</label>
+              <label><input type="checkbox" name="color" value="Stone"> Stone</label>
+              <label><input type="checkbox" name="color" value="Navy"> Navy</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3 class="filter-title">Price</h3>
+            <div class="filter-options">
+              <label><input type="checkbox" name="price" value="0-50"> Under $50</label>
+              <label><input type="checkbox" name="price" value="50-100"> $50 - $100</label>
+              <label><input type="checkbox" name="price" value="100-150"> $100 - $150</label>
+              <label><input type="checkbox" name="price" value="150-999"> Over $150</label>
+            </div>
+          </div>
+
+          <button class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+        </aside>
+
+        <div class="shop-content">
+          <div class="shop-toolbar">
+            <div class="result-count" id="resultCount"></div>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+          
+          <div class="empty-state" id="emptyState" style="display:none">
+            <p>No products match your filters.</p>
+            <button class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <div id="footer-container"></div>
+  
+  <script src="js/products.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render header and footer
+    document.getElementById('header-container').innerHTML = renderHeader();
+    document.getElementById('footer-container').innerHTML = renderFooter();
+    
+    // Initialize header functionality
+    initHeader();
+    updateCartBadge();
+    
+    // Shop page logic
+    let currentFilters = {};
+    let currentSort = 'featured';
+    
+    function parseURL() {
+      const params = new URLSearchParams(window.location.search);
+      const filters = {};
+      
+      if (params.get('category')) filters.category = params.get('category').split(',');
+      if (params.get('gender')) filters.gender = params.get('gender').split(',');
+      if (params.get('size')) filters.size = params.get('size').split(',');
+      if (params.get('color')) filters.color = params.get('color').split(',');
+      if (params.get('price')) filters.price = params.get('price').split(',');
+      
+      return filters;
+    }
+    
+    function updateURL() {
+      const params = new URLSearchParams();
+      
+      if (currentFilters.category && currentFilters.category.length) params.set('category', currentFilters.category.join(','));
+      if (currentFilters.gender && currentFilters.gender.length) params.set('gender', currentFilters.gender.join(','));
+      if (currentFilters.size && currentFilters.size.length) params.set('size', currentFilters.size.join(','));
+      if (currentFilters.color && currentFilters.color.length) params.set('color', currentFilters.color.join(','));
+      if (currentFilters.price && currentFilters.price.length) params.set('price', currentFilters.price.join(','));
+      if (currentSort !== 'featured') params.set('sort', currentSort);
+      
+      const newURL = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+      window.history.pushState({}, '', newURL);
+    }
+    
+    function applyFilters() {
+      let filtered = [...PRODUCTS];
+      
+      if (currentFilters.category && currentFilters.category.length) {
+        filtered = filtered.filter(p => currentFilters.category.includes(p.category));
+      }
+      
+      if (currentFilters.gender && currentFilters.gender.length) {
+        filtered = filtered.filter(p => {
+          if (p.gender === 'unisex') return true;
+          return currentFilters.gender.includes(p.gender);
+        });
+      }
+      
+      if (currentFilters.size && currentFilters.size.length) {
+        filtered = filtered.filter(p => {
+          return p.sizes.some(s => currentFilters.size.includes(s.size) && !s.soldOut);
+        });
+      }
+      
+      if (currentFilters.color && currentFilters.color.length) {
+        filtered = filtered.filter(p => {
+          return p.colorways.some(c => currentFilters.color.includes(c.name));
+        });
+      }
+      
+      if (currentFilters.price && currentFilters.price.length) {
+        filtered = filtered.filter(p => {
+          return currentFilters.price.some(range => {
+            const [min, max] = range.split('-').map(Number);
+            return p.price >= min && p.price <= max;
+          });
+        });
+      }
+      
+      // Sort
+      if (currentSort === 'price-low') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-high') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'newest') {
+        filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      }
+      
+      return filtered;
+    }
+    
+    function renderShop() {
+      const filtered = applyFilters();
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultCount = document.getElementById('resultCount');
+      
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+        resultCount.textContent = '0 products';
+      } else {
+        emptyState.style.display = 'none';
+        grid.innerHTML = filtered.map(renderProductCard).join('');
+        resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}`;
+      }
+    }
+    
+    function clearFilters() {
+      currentFilters = {};
+      currentSort = 'featured';
+      document.querySelectorAll('.filters input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.getElementById('sortSelect').value = 'featured';
+      updateURL();
+      renderShop();
+    }
+    
+    // Initialize filters from URL
+    currentFilters = parseURL();
+    
+    // Set checkbox states
+    if (currentFilters.category) {
+      currentFilters.category.forEach(val => {
+        const cb = document.querySelector(`input[name="category"][value="${val}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+    if (currentFilters.gender) {
+      currentFilters.gender.forEach(val => {
+        const cb = document.querySelector(`input[name="gender"][value="${val}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+    if (currentFilters.size) {
+      currentFilters.size.forEach(val => {
+        const cb = document.querySelector(`input[name="size"][value="${val}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+    if (currentFilters.color) {
+      currentFilters.color.forEach(val => {
+        const cb = document.querySelector(`input[name="color"][value="${val}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+    if (currentFilters.price) {
+      currentFilters.price.forEach(val => {
+        const cb = document.querySelector(`input[name="price"][value="${val}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+    
+    // Filter change handlers
+    document.querySelectorAll('.filters input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const name = cb.name;
+        const value = cb.value;
+        
+        if (!currentFilters[name]) currentFilters[name] = [];
+        
+        if (cb.checked) {
+          if (!currentFilters[name].includes(value)) {
+            currentFilters[name].push(value);
+          }
+        } else {
+          currentFilters[name] = currentFilters[name].filter(v => v !== value);
+          if (currentFilters[name].length === 0) delete currentFilters[name];
+        }
+        
+        updateURL();
+        renderShop();
+      });
+    });
+    
+    // Sort handler
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      updateURL();
+      renderShop();
+    });
+    
+    // Initial render
+    renderShop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — Northmade</title>
+  <meta name="description" content="Frequently asked questions about shipping, returns, sizing, and care.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="canonical" href="https://northmade.github.io/faq.html">
+  
+  <meta property="og:title" content="FAQ — Northmade">
+  <meta property="og:description" content="Frequently asked questions about shipping, returns, sizing, and care.">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="header-container"></div>
+  
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <h1>Frequently Asked Questions</h1>
+        <p class="page-subtitle">Everything you need to know about shopping with Northmade</p>
+      </div>
+      
+      <section class="faq-section" id="shipping">
+        <h2>Shipping</h2>
+        <details class="accordion">
+          <summary>How long does shipping take?</summary>
+          <div class="accordion-content">
+            <p>Standard shipping takes 3-5 business days within the US. Express shipping (2 business days) is available at checkout for $15. International shipping varies by location (7-14 business days).</p>
+          </div>
+        </details>
+        
+        <details class="accordion">
+          <summary>Is shipping free?</summary>
+          <div class="accordion-content">
+            <p>Yes! We offer free standard shipping on all orders over $75. Orders under $75 ship for $8.</p>
+          </div>
+        </details>
+        
+        <details class="accordion">
+          <summary>Do you ship internationally?</summary>
+          <div class="accordion-content">
+            <p>We ship to Canada, UK, EU, Australia, and Japan. International shipping rates are calculated at checkout. Please note that duties and taxes may apply.</p>
+          </div>
+        </details>
+      </section>
+      
+      <section class="faq-section" id="returns">
+        <h2>Returns & Exchanges</h2>
+        <details class="accordion">
+          <summary>What is your return policy?</summary>
+          <div class="accordion-content">
+            <p>We offer 365-day returns on all items. Products must be unworn, unwashed, and have original tags attached. Start a return from your order confirmation email or account page.</p>
+          </div>
+        </details>
+        
+        <details class="accordion">
+          <summary>How do I exchange an item?</summary>
+          <div class="accordion-content">
+            <p>Start a return for your original item and place a new order for the replacement. We'll refund your original purchase once the return is processed (3-5 business days after arrival).</p>
+          </div>
+        </details>
+        
+        <details class="accordion">
+          <summary>When will I receive my refund?</summary>
+          <div class="accordion-content">
+            <p>Refunds are processed within 3-5 business days after we receive your return. You'll receive an email confirmation. Please allow 5-10 business days for the refund to appear on your statement.</p>
+          </div>
+        </details>
+      </section>
+      
+      <section class="faq-section" id="sizing">
+        <h2>Sizing & Fit</h2>
+        <details class="accordion">
+          <summary>How do I find my size?</summary>
+          <div class="accordion-content">
+            <p>Each product page includes a size guide with chest, waist, and length measurements. Our fit is true to size with a relaxed cut. If you're between sizes, size down for a closer fit.</p>
+          </div>
+        </details>
+        
+        <details class="accordion">
+          <summary>Do you offer tall or petite sizing?</summary>
+          <div class="accordion-content">
+            <p>Not yet, but we're working on it. Our current range accommodates heights from 5'2" to 6'2". Length measurements are listed in each size guide.</p>
+          </div>
+        </details>
+      </section>
+      
+      <section class="faq-section" id="care">
+        <h2>Care & Quality</h2>
+        <details class="accordion">
+          <summary>How do I care for my pieces?</summary>
+          <div class="accordion-content">
+            <p>Each product has specific care instructions listed on the product page. Generally: wash cold, hang dry or tumble dry low, warm iron if needed. Avoid fabric softener.</p>
+          </div>
+        </details>
+        
+        <details class="accordion">
+          <summary>What if my item arrives damaged?</summary>
+          <div class="accordion-content">
+            <p>Contact us at hello@northmade.com with your order number and photos of the damage. We'll send a replacement immediately and cover all shipping costs.</p>
+          </div>
+        </details>
+        
+        <details class="accordion">
+          <summary>Do you offer repairs?</summary>
+          <div class="accordion-content">
+            <p>We offer free repairs for manufacturing defects within the first year. For normal wear and tear, we provide repair guides and can recommend local tailors.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  
+  <div id="footer-container"></div>
+  
+  <script src="js/products.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render header and footer
+    document.getElementById('header-container').innerHTML = renderHeader();
+    document.getElementById('footer-container').innerHTML = renderFooter();
+    
+    // Initialize header functionality
+    initHeader();
+    updateCartBadge();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E4D8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4CFC0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  
+  <!-- Belt strap (coiled) -->
+  <path d="M 120 250 Q 120 220 150 210 Q 200 200 250 210 Q 280 220 280 250 Q 280 280 250 290 Q 200 300 150 290 Q 120 280 120 250 Z" 
+        fill="none" stroke="#C4A574" stroke-width="18" stroke-linecap="round"/>
+  
+  <!-- Belt strap inner line -->
+  <path d="M 130 250 Q 130 228 155 220 Q 200 212 245 220 Q 270 228 270 250 Q 270 272 245 280 Q 200 288 155 280 Q 130 272 130 250 Z" 
+        fill="none" stroke="#B8956A" stroke-width="2"/>
+  
+  <!-- Buckle -->
+  <rect x="270" y="235" width="35" height="30" rx="3" fill="none" stroke="#8B7355" stroke-width="4"/>
+  <rect x="277" y="242" width="21" height="16" rx="2" fill="#8B7355"/>
+  
+  <!-- Buckle prong -->
+  <line x1="287" y1="235" x2="287" y2="265" stroke="#8B7355" stroke-width="3"/>
+  
+  <!-- Belt holes -->
+  <circle cx="150" cy="250" r="3" fill="#8B7355"/>
+  <circle cx="170" cy="250" r="3" fill="#8B7355"/>
+  <circle cx="190" cy="250" r="3" fill="#8B7355"/>
+  
+  <!-- Belt tip -->
+  <path d="M 120 250 L 105 250 L 100 245 L 100 255 L 105 250" 
+        fill="#C4A574" stroke="#B8956A" stroke-width="1.5"/>
+</svg>
