@@ -3,761 +3,674 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>★ MICAHSTAN ★ Ministry of Truth</title>
-<meta name="description" content="The official propaganda portal of the Greatest Nation Ever Founded. Glory to Micah.">
+<title>Northmade — Minimal Essentials</title>
+<meta name="description" content="Clean cuts, muted tones, everyday basics. Thoughtfully made clothing for the modern wardrobe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --red: #d90429;
-    --dark-red: #8b0000;
-    --gold: #ffbf00;
-    --cream: #f5ecd7;
-    --ink: #14100e;
-    --paper: #221a15;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Oswald', sans-serif;
-    background: var(--ink);
-    color: var(--cream);
-    overflow-x: hidden;
-  }
-  h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
-  .wrap { max-width: 1100px; margin: 0 auto; }
-  section { padding: 90px 20px; position: relative; }
-  .section-title {
-    font-size: clamp(46px, 7vw, 92px);
-    text-align: center;
-    color: var(--gold);
-    text-shadow: 4px 4px 0 var(--red);
-    margin-bottom: 14px;
-    line-height: .95;
-  }
-  .section-sub {
-    text-align: center;
-    font-family: 'Special Elite', monospace;
-    color: #c9b896;
-    margin-bottom: 48px;
-    font-size: 18px;
+    --primary: #475569;
+    --on-primary: #FFFFFF;
+    --secondary: #64748B;
+    --accent: #1E293B;
+    --background: #F8FAFC;
+    --foreground: #1E293B;
+    --muted: #EAEFF3;
+    --muted-fg: #64748B;
+    --border: #E2E8F0;
+    --destructive: #DC2626;
+    --ring: #475569;
   }
 
-  /* ============ TICKER ============ */
-  .ticker {
-    background: var(--gold);
-    color: var(--ink);
-    padding: 10px 0;
-    overflow: hidden;
-    white-space: nowrap;
-    font-family: 'Special Elite', monospace;
-    font-size: 17px;
-    border-bottom: 4px solid var(--red);
-    position: sticky; top: 0; z-index: 60;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  .ticker span { display: inline-block; padding-left: 100%; animation: scroll 45s linear infinite; }
-  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  /* ============ HEADER ============ */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+
+  nav {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--foreground);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--foreground);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    transition: color 200ms ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--primary);
+  }
+
+  .cart-btn {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--foreground);
+    transition: color 200ms ease;
+  }
+
+  .cart-btn:hover { color: var(--primary); }
+
+  .cart-badge {
+    position: absolute;
+    top: 0;
+    right: -8px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+  }
 
   /* ============ HERO ============ */
   .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 120px 24px 100px;
     text-align: center;
-    padding: 70px 20px 90px;
-    background: radial-gradient(circle at 50% 35%, #3a0a0a 0%, var(--ink) 65%);
-    position: relative;
-    overflow: hidden;
   }
-  .rays {
-    position: absolute; inset: -60%;
-    background: repeating-conic-gradient(from 0deg, var(--red) 0deg 11deg, transparent 11deg 22deg);
-    opacity: .22;
-    animation: spin 120s linear infinite;
-    pointer-events: none;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .hero > * { position: relative; z-index: 2; }
-  .star-big {
-    font-size: 84px; color: var(--gold);
-    text-shadow: 0 0 40px var(--gold);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes pulse { 50% { transform: scale(1.25) rotate(8deg); } }
-  .portrait {
-    width: 250px; height: 250px;
-    border-radius: 50%;
-    border: 10px solid var(--gold);
-    box-shadow: 0 0 0 10px var(--red), 0 0 80px 24px rgba(255,191,0,.55);
-    background: var(--paper);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 130px;
-    margin: 26px 0;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform .2s;
-  }
-  .portrait:hover { transform: scale(1.05) rotate(-2deg); }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+
   .hero h1 {
-    font-size: clamp(70px, 14vw, 190px);
-    color: var(--gold);
-    line-height: .85;
-    text-shadow: 6px 6px 0 var(--red), 12px 12px 0 var(--ink);
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: var(--foreground);
   }
-  .hero h2 {
-    color: var(--cream);
-    font-size: clamp(22px, 4vw, 42px);
-    background: var(--red);
-    padding: 10px 28px;
-    margin-top: 22px;
-    transform: rotate(-2deg);
-    border: 4px solid var(--gold);
-    box-shadow: 8px 8px 0 var(--ink);
+
+  .hero p {
+    font-size: 19px;
+    color: var(--muted-fg);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-weight: 400;
   }
-  .hero p.sub {
-    color: #d8c9a8;
-    font-size: 20px; margin-top: 26px; max-width: 720px;
-    font-family: 'Special Elite', monospace;
-    line-height: 1.6;
-  }
+
   .btn {
     display: inline-block;
-    margin-top: 34px;
-    background: var(--gold);
-    color: var(--ink);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 34px;
-    padding: 16px 52px;
-    border: 5px solid var(--ink);
-    box-shadow: 8px 8px 0 var(--red);
-    cursor: pointer;
+    background: var(--foreground);
+    color: var(--on-primary);
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 500;
     text-decoration: none;
-    transition: transform .1s;
-    animation: wiggle 2.4s ease-in-out infinite;
-  }
-  .btn:hover { transform: scale(1.08) rotate(-2deg); animation: none; }
-  .btn:active { box-shadow: 2px 2px 0 var(--red); transform: translate(6px,6px); }
-  @keyframes wiggle { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
-
-  /* ============ BROADCAST OF THE DAY ============ */
-  .broadcast {
-    background: var(--red);
-    border-top: 6px solid var(--gold);
-    border-bottom: 6px solid var(--gold);
-    text-align: center;
-    padding: 50px 20px;
-  }
-  .broadcast .label {
-    font-family: 'Special Elite', monospace;
-    color: var(--gold);
-    font-size: 18px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-  }
-  .broadcast .msg {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(34px, 5vw, 60px);
-    color: var(--cream);
-    margin-top: 12px;
-    line-height: 1.05;
-    text-shadow: 3px 3px 0 var(--ink);
+    border: none;
+    cursor: pointer;
+    transition: all 200ms ease;
+    border-radius: 6px;
   }
 
-  /* ============ STATS ============ */
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
-  .stat {
-    background: linear-gradient(160deg, var(--red), var(--dark-red));
-    border: 5px solid var(--gold);
-    padding: 34px 20px; text-align: center;
-    box-shadow: 8px 8px 0 rgba(0,0,0,.5);
+  .btn:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
   }
-  .stat .num { font-family: 'Bebas Neue'; font-size: 68px; line-height: 1; color: var(--gold); }
-  .stat .label { color: var(--cream); font-size: 17px; text-transform: uppercase; margin-top: 8px; }
 
-  /* ============ DEEDS ============ */
-  .deeds { background: var(--paper); }
-  .achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
-  .card {
-    background: var(--cream); color: var(--ink);
-    border: 5px solid var(--ink);
-    box-shadow: 10px 10px 0 var(--red);
-    padding: 26px;
-    transition: transform .2s;
+  .btn:active { transform: translateY(0); }
+
+  /* ============ PRODUCT GRID ============ */
+  .products {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 24px;
   }
-  .card:hover { transform: rotate(-1.5deg) scale(1.03); }
-  .card .icon { font-size: 52px; }
-  .card h3 { font-size: 32px; color: var(--red); margin: 10px 0 6px; }
-  .card p { font-size: 17px; line-height: 1.5; }
 
-  /* ============ QUIZ ============ */
-  .quiz-box {
-    max-width: 700px; margin: 0 auto;
-    background: var(--paper);
-    border: 6px double var(--gold);
-    padding: 40px 30px;
+  .section-title {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    margin-bottom: 48px;
     text-align: center;
   }
-  .quiz-q { font-family: 'Bebas Neue'; font-size: 38px; color: var(--gold); margin-bottom: 24px; }
-  .quiz-opts { display: grid; gap: 14px; }
-  .quiz-opt {
-    background: var(--cream); color: var(--ink);
-    font-family: 'Oswald'; font-size: 19px; font-weight: 600;
-    padding: 16px; border: 4px solid var(--ink);
-    cursor: pointer; transition: transform .1s;
-  }
-  .quiz-opt:hover { background: var(--gold); transform: translateX(6px); }
-  .quiz-progress { font-family: 'Special Elite'; color: #c9b896; margin-bottom: 18px; font-size: 16px; }
-  .quiz-result { display: none; }
-  .quiz-result .score {
-    font-family: 'Bebas Neue'; font-size: 90px; color: var(--gold);
-    text-shadow: 4px 4px 0 var(--red); line-height: 1;
-  }
-  .quiz-result .verdict { font-family: 'Special Elite'; font-size: 20px; margin-top: 14px; color: var(--cream); }
 
-  /* ============ POSTER GENERATOR ============ */
-  .poster-gen { background: var(--paper); }
-  .poster-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-  @media (max-width: 800px) { .poster-layout { grid-template-columns: 1fr; } }
-  .poster-controls { display: grid; gap: 16px; }
-  .poster-controls label { font-family: 'Special Elite'; color: var(--gold); font-size: 16px; text-transform: uppercase; }
-  .poster-controls input, .poster-controls select {
-    width: 100%; padding: 14px; font-size: 19px;
-    border: 4px solid var(--gold); background: var(--cream); color: var(--ink);
-    font-family: 'Oswald';
-  }
-  #posterCanvas {
-    width: 100%; max-width: 420px;
-    border: 6px solid var(--gold);
-    box-shadow: 12px 12px 0 var(--red);
-    display: block; margin: 0 auto;
-    background: var(--red);
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
   }
 
-  /* ============ LAWS ============ */
-  .laws { counter-reset: law; list-style: none; max-width: 850px; margin: 0 auto; }
-  .laws li {
-    counter-increment: law;
-    font-size: 21px; padding: 18px 16px 18px 110px; position: relative;
-    border-bottom: 3px dashed var(--red);
-  }
-  .laws li::before {
-    content: "LAW " counter(law);
-    position: absolute; left: 0; top: 18px;
-    font-family: 'Bebas Neue'; color: var(--red); font-size: 28px;
+  .product-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 250ms ease;
+    cursor: pointer;
   }
 
-  /* ============ TESTIMONIALS ============ */
-  .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-  .quote {
-    background: var(--cream); color: var(--ink);
-    padding: 26px; border-left: 12px solid var(--gold);
-    font-family: 'Special Elite', monospace; font-size: 18px; line-height: 1.5;
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
   }
-  .quote .who { margin-top: 14px; font-family: 'Oswald'; font-weight: 700; color: var(--red); }
-  .quote .stars { color: var(--red); text-shadow: 1px 1px 0 var(--gold); font-size: 22px; }
 
-  /* ============ ANTHEM ============ */
-  .anthem { text-align: center; font-family: 'Special Elite'; font-size: 22px; line-height: 1.9; }
-  .anthem em { color: var(--gold); font-style: normal; font-weight: bold; }
+  .product-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: var(--muted-fg);
+  }
 
-  /* ============ JOIN ============ */
-  .join { background: linear-gradient(180deg, var(--dark-red), var(--ink)); }
-  .join-box { max-width: 650px; margin: 0 auto; text-align: center; }
-  .counter {
-    font-family: 'Bebas Neue'; font-size: clamp(60px, 12vw, 120px);
-    color: var(--gold); text-shadow: 5px 5px 0 var(--ink);
+  .product-info {
+    padding: 20px;
   }
-  .join-box input {
-    width: 100%; padding: 18px; font-size: 22px;
-    border: 5px solid var(--gold); font-family: 'Oswald';
-    margin-top: 22px; background: var(--cream); color: var(--ink);
+
+  .product-name {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--foreground);
   }
-  .citizen-card {
-    display: none;
-    margin: 34px auto 0;
-    max-width: 480px;
-    background: var(--cream); color: var(--ink);
-    border: 6px solid var(--gold);
-    outline: 6px solid var(--ink);
-    padding: 26px; text-align: left;
-    font-family: 'Special Elite', monospace;
-    transform: rotate(-2deg);
+
+  .product-price {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--muted-fg);
+    margin-bottom: 16px;
   }
-  .citizen-card h3 { font-size: 32px; color: var(--red); text-align: center; }
-  .citizen-card .row { margin: 7px 0; font-size: 17px; }
+
+  .add-cart-btn {
+    width: 100%;
+    background: var(--foreground);
+    color: var(--on-primary);
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 200ms ease;
+  }
+
+  .add-cart-btn:hover { background: var(--primary); }
+
+  /* ============ ABOUT ============ */
+  .about {
+    background: white;
+    padding: 100px 24px;
+    margin-top: 80px;
+  }
+
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about h2 {
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+
+  .about p {
+    font-size: 17px;
+    color: var(--muted-fg);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
 
   /* ============ FOOTER ============ */
   footer {
-    background: #000; color: var(--gold); text-align: center;
-    padding: 44px 20px; font-family: 'Special Elite';
-    border-top: 6px solid var(--red);
+    background: var(--foreground);
+    color: var(--muted);
+    padding: 60px 24px 40px;
+    margin-top: 80px;
   }
-  footer small { display: block; color: #777; margin-top: 12px; }
 
-  /* ============ POPUP + CONFETTI ============ */
-  .popup {
-    position: fixed; bottom: 20px; left: 20px; z-index: 100;
-    background: var(--cream); color: var(--ink);
-    border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--red);
-    padding: 14px 18px; max-width: 330px; font-size: 16px;
-    transform: translateX(-130%); transition: transform .4s;
+  .footer-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 48px;
+    margin-bottom: 40px;
   }
-  .popup.show { transform: translateX(0); }
-  .confetti {
-    position: fixed; top: -40px; z-index: 200; pointer-events: none;
-    font-size: 28px; animation: fall linear forwards;
+
+  .footer-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: white;
   }
-  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
-  .blink { animation: blink 1s steps(2) infinite; color: var(--gold); }
-  @keyframes blink { 50% { opacity: 0; } }
+
+  .footer-section a {
+    display: block;
+    color: var(--muted-fg);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: color 200ms ease;
+  }
+
+  .footer-section a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 40px;
+    border-top: 1px solid #334155;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted-fg);
+  }
+
+  /* ============ CART MODAL ============ */
+  .cart-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    background: white;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .cart-modal.open { display: block; }
+
+  .cart-header {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cart-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .close-cart {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--muted-fg);
+    padding: 4px;
+  }
+
+  .cart-items {
+    padding: 24px;
+  }
+
+  .cart-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cart-item-image {
+    width: 80px;
+    height: 100px;
+    background: var(--muted);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .cart-item-info {
+    flex: 1;
+  }
+
+  .cart-item-name {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .cart-item-price {
+    font-size: 14px;
+    color: var(--muted-fg);
+    margin-bottom: 8px;
+  }
+
+  .remove-item {
+    background: none;
+    border: none;
+    color: var(--destructive);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+  }
+
+  .cart-footer {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    position: sticky;
+    bottom: 0;
+    background: white;
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background: var(--foreground);
+    color: var(--on-primary);
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 200ms ease;
+  }
+
+  .checkout-btn:hover { background: var(--primary); }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+  }
+
+  .overlay.open { display: block; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 768px) {
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 14px; }
+    .hero { padding: 80px 24px 60px; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+    .cart-modal { max-width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     EDIT ME: country name, starting citizen count, headlines.
-     To use a real photo of Micah, drop "micah.jpg" next to this
-     file and it replaces the emoji automatically.
-     ============================================================ -->
-
-<div class="ticker"><span id="ticker"></span></div>
-
-<header class="hero">
-  <div class="rays"></div>
-  <div class="star-big">★</div>
-  <div class="portrait" id="portrait" title="Click to receive the Supreme Leader's blessing">
-    <span id="portraitEmoji">😎</span>
-  </div>
-  <h1 class="country-name">MICAHSTAN</h1>
-  <h2>ONE NATION. ONE LEADER. ONE MICAH.</h2>
-  <p class="sub">The greatest, most glorious, most handsomely-governed nation in the history of nations (and also the newest) stands proud. History will remember where you were when you pledged allegiance.</p>
-  <a href="#join" class="btn">⭐ PLEDGE ALLEGIANCE NOW ⭐</a>
+<header>
+  <nav>
+    <div class="logo">Northmade</div>
+    <div class="nav-links">
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <button class="cart-btn" onclick="toggleCart()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        Cart
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
 </header>
 
-<div class="broadcast">
-  <div class="label">📡 Ministry Broadcast — Message of the Day</div>
-  <div class="msg" id="motd"></div>
-</div>
-
-<section>
-  <div class="wrap">
-    <h2 class="section-title">THE NUMBERS DO NOT LIE</h2>
-    <p class="section-sub">Verified. Certified. Approved by the Ministry of Truth.</p>
-    <div class="stats">
-      <div class="stat"><div class="num" data-count="100">0</div><div class="label">% Approval Rating</div></div>
-      <div class="stat"><div class="num" data-count="9001">0</div><div class="label">Push-ups Before Breakfast</div></div>
-      <div class="stat"><div class="num" data-count="0">0</div><div class="label">Mistakes Ever Made</div></div>
-      <div class="stat"><div class="num" data-count="1000000">0</div><div class="label">IQ (Estimate, Conservatively)</div></div>
-    </div>
-  </div>
+<section class="hero">
+  <h1>Minimal essentials for everyday wear</h1>
+  <p>Clean cuts, muted tones, and thoughtfully made pieces designed to last. Less noise, more intention.</p>
+  <a href="#products" class="btn">Browse Collection</a>
 </section>
 
-<section class="deeds">
-  <div class="wrap">
-    <h2 class="section-title">THE LEGENDARY DEEDS OF MICAH</h2>
-    <p class="section-sub">Documented by the Ministry of History. All records are accurate. Some records are accurate twice.</p>
-    <div class="achievements">
-      <div class="card"><div class="icon">👶</div><h3>BORN A LEADER</h3><p>Historians agree Micah's first word was "Followers." The doctors present at his birth immediately swore an oath of loyalty.</p></div>
-      <div class="card"><div class="icon">🐻</div><h3>WRESTLED A BEAR</h3><p>The bear lost. The bear then asked for citizenship. The bear is now Minister of Agriculture and a model citizen.</p></div>
-      <div class="card"><div class="icon">🌅</div><h3>INVENTED THE SUNRISE</h3><p>Before Micah, mornings were merely "dark, then less dark." He fixed it. You're welcome, citizens.</p></div>
-      <div class="card"><div class="icon">🏆</div><h3>UNDEFEATED</h3><p>Has never lost a single game, argument, or staring contest. Any record claiming otherwise is fake news from enemy nations.</p></div>
-      <div class="card"><div class="icon">🧠</div><h3>GENIUS INTELLECT</h3><p>Reads 400 books a day. Writes 200 of them. The other 200 were written about him, naturally.</p></div>
-      <div class="card"><div class="icon">💪</div><h3>STRONGEST MAN ALIVE</h3><p>Gravity applies to Micah only as a courtesy. He could leave the planet at any time. He chooses to stay, for the people.</p></div>
-    </div>
-  </div>
+<section class="products" id="products">
+  <h2 class="section-title">The Collection</h2>
+  <div class="product-grid" id="productGrid"></div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2 class="section-title">OFFICIAL LOYALTY QUIZ</h2>
-    <p class="section-sub">Prove your devotion. All answers are correct. Especially the right ones.</p>
-    <div class="quiz-box" id="quizBox">
-      <div class="quiz-progress" id="quizProgress"></div>
-      <div class="quiz-q" id="quizQ"></div>
-      <div class="quiz-opts" id="quizOpts"></div>
-    </div>
-    <div class="quiz-box quiz-result" id="quizResult">
-      <div class="score">100%</div>
-      <div class="verdict">MINISTRY-APPROVED LOYALTY LEVEL: MAXIMUM.<br>Your certificate is in the mail. (It is not. You are already loyal.)</div>
-      <button class="btn" onclick="restartQuiz()">RETAKE (FOR SCIENCE)</button>
-    </div>
-  </div>
-</section>
-
-<section class="poster-gen">
-  <div class="wrap">
-    <h2 class="section-title">STATE POSTER FACTORY</h2>
-    <p class="section-sub">Generate your own official propaganda poster. Print it. Share it. Frame it. Glorify it.</p>
-    <div class="poster-layout">
-      <div class="poster-controls">
-        <div>
-          <label for="posterName">Citizen Name</label>
-          <input type="text" id="posterName" placeholder="e.g. Jonah" maxlength="24">
-        </div>
-        <div>
-          <label for="posterSlogan">Official Slogan</label>
-          <select id="posterSlogan">
-            <option>GLORY TO MICAH</option>
-            <option>MICAH IS WATCHING (LOVINGLY)</option>
-            <option>HAVE YOU THANKED MICAH TODAY?</option>
-            <option>MICAH WORKS HARD, SO YOU CAN TOO</option>
-            <option>A VOTE FOR MICAH IS THE ONLY VOTE</option>
-            <option>I SURVIVED THE OLD MICAHSTAN WEBSITE</option>
-          </select>
-        </div>
-        <button class="btn" id="makePoster">🎨 GENERATE POSTER</button>
-        <button class="btn" id="downloadPoster" style="display:none">⬇️ DOWNLOAD POSTER</button>
-      </div>
-      <canvas id="posterCanvas" width="600" height="800"></canvas>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="section-title">THE SACRED LAWS</h2>
-    <p class="section-sub">Ratified unanimously. Enforced joyfully.</p>
-    <ul class="laws">
-      <li>Micah is always right. If Micah is wrong, see Law 1.</li>
-      <li>Every Tuesday is National Micah Appreciation Day. So is every other day.</li>
-      <li>Saying "Micah" three times in a mirror grants +10 confidence.</li>
-      <li>The last slice of pizza belongs to the Supreme Leader. This is non-negotiable.</li>
-      <li>All citizens must salute when Micah walks into a room, or a Walmart.</li>
-      <li>Siblings of the Supreme Leader shall be granted the title "Royal Hype Department."</li>
-      <li>Anyone who says the old website was better shall be re-educated with compliments.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="deeds">
-  <div class="wrap">
-    <h2 class="section-title">CITIZEN TESTIMONIALS</h2>
-    <p class="section-sub">Real citizens. Real quotes. Real five stars. (There are no other stars.)</p>
-    <div class="testimonials">
-      <div class="quote"><div class="stars">★★★★★</div>"Before Micah, I was nothing. Now I am a citizen. My crops grow faster. My WiFi is stronger."<div class="who">— Definitely A Real Person</div></div>
-      <div class="quote"><div class="stars">★★★★★</div>"I joined Micahstan and immediately grew two inches taller. Coincidence? The Ministry of Truth says no."<div class="who">— A Grateful Farmer</div></div>
-      <div class="quote"><div class="stars">★★★★★</div>"I tried to leave a 4-star review. I now understand why there are only 5-star reviews."<div class="who">— Former Critic, Now Fan</div></div>
-      <div class="quote"><div class="stars">★★★★★</div>"Rawr. (Translation: Glory to Micah.)"<div class="who">— The Bear, Minister of Agriculture</div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="section-title">THE NATIONAL ANTHEM</h2>
-    <p class="section-sub">To be sung standing. Citizens already standing must stand harder.</p>
-    <div class="anthem">
-      <p>🎺 <em>O MICAH, O MICAH</em>, so tall and so wise,<br>
-      The sun gets its brightness from looking in your eyes,<br>
-      You conquered the backyard, the kitchen, the hall,<br>
-      <em>O MICAH, O MICAH</em>, the greatest of all! 🎺</p>
-    </div>
-  </div>
-</section>
-
-<section class="join" id="join">
-  <div class="wrap join-box">
-    <h2 class="section-title">BECOME A CITIZEN</h2>
-    <p style="font-size:22px">Loyal citizens enlisted so far:</p>
-    <div class="counter" id="counter">0</div>
-    <p class="blink" style="font-size:20px">⚠ SPOTS ARE LIMITED (THEY ARE NOT) ⚠</p>
-    <input type="text" id="nameInput" placeholder="Enter your name, loyal one...">
-    <br>
-    <button class="btn" id="joinBtn">I SWEAR MY LOYALTY</button>
-    <div class="citizen-card" id="citizenCard">
-      <h3>★ OFFICIAL CITIZEN ID ★</h3>
-      <div class="row"><strong>NAME:</strong> <span id="cName"></span></div>
-      <div class="row"><strong>CITIZEN #:</strong> <span id="cNum"></span></div>
-      <div class="row"><strong>RANK:</strong> <span id="cRank"></span></div>
-      <div class="row"><strong>LOYALTY LEVEL:</strong> MAXIMUM</div>
-      <div class="row"><strong>SIGNED:</strong> 𝓜𝓲𝓬𝓪𝓱, Supreme Leader</div>
-    </div>
+<section class="about" id="about">
+  <div class="about-content">
+    <h2>About Northmade</h2>
+    <p>We believe in clothing that works as hard as you do. No fast fashion, no trends that fade—just well-made essentials in neutral tones that pair with everything.</p>
+    <p>Every piece is designed to be versatile, comfortable, and built to withstand years of wear. Because the best wardrobe is the one you don't have to think about.</p>
   </div>
 </section>
 
 <footer>
-  <p style="font-size:26px">★ GLORY TO MICAH. GLORY TO <span class="country-name">MICAHSTAN</span>. ★</p>
-  <p>© Year 1 of the Micah Era. All rights reserved. All lefts also reserved.</p>
-  <small>Paid for by the Ministry of Hype. Approved by Micah. Everything is approved by Micah.</small>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Shop</h3>
+      <a href="#products">All Products</a>
+      <a href="#products">New Arrivals</a>
+      <a href="#products">Best Sellers</a>
+    </div>
+    <div class="footer-section">
+      <h3>About</h3>
+      <a href="#about">Our Story</a>
+      <a href="#about">Sustainability</a>
+      <a href="#about">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h3>Help</h3>
+      <a href="#about">Shipping</a>
+      <a href="#about">Returns</a>
+      <a href="#about">Size Guide</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Northmade. All rights reserved.
+  </div>
 </footer>
 
-<div class="popup" id="popup"></div>
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-modal" id="cartModal">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p style="color: var(--muted-fg); text-align: center; padding: 40px 0;">Your cart is empty</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
 
 <script>
-  // ===== CONFIG =====
-  const CONFIG = {
-    countryName: "MICAHSTAN",
-    startingCitizens: 1337,
-  };
-  document.querySelectorAll(".country-name").forEach(el => el.textContent = CONFIG.countryName);
-
-  // Optional real photo
-  const photo = new Image();
-  photo.onload = () => {
-    const p = document.getElementById("portrait");
-    p.innerHTML = "";
-    p.appendChild(photo);
-  };
-  photo.src = "micah.jpg";
-
-  // ===== TICKER =====
-  const headlines = [
-    "BREAKING: MICAH CONTINUES TO BE AWESOME",
-    "SCIENTISTS CONFIRM MICAH IS 100% COOL",
-    "ENEMY NATIONS IN SHAMBLES AFTER MICAH WAKES UP",
-    "WEATHER: SUNNY WHEREVER MICAH IS",
-    "MICAH'S HAIR VOTED BEST HAIR FOR 47TH CONSECUTIVE YEAR",
-    "LOCAL DOG ALSO PLEDGES ALLEGIANCE",
-    "ECONOMY BOOMING (MICAH FOUND $5 IN HIS JACKET)",
-    "NEW AND IMPROVED: THE MINISTRY OF TRUTH HAS UPGRADED THE WEBSITE",
+  // Product data
+  const products = [
+    { id: 1, name: "Essential Crew Tee", price: 38, emoji: "👕" },
+    { id: 2, name: "Relaxed Fit Hoodie", price: 68, emoji: "🧥" },
+    { id: 3, name: "Tapered Chino Pants", price: 88, emoji: "👖" },
+    { id: 4, name: "Oversized Button Shirt", price: 72, emoji: "👔" },
+    { id: 5, name: "Ribbed Knit Beanie", price: 28, emoji: "🧢" },
+    { id: 6, name: "Classic Canvas Sneakers", price: 95, emoji: "👟" },
+    { id: 7, name: "Lightweight Field Jacket", price: 148, emoji: "🧥" },
+    { id: 8, name: "Merino Wool Socks (3-pack)", price: 42, emoji: "🧦" }
   ];
-  document.getElementById("ticker").textContent = headlines.map(h => "★ " + h + " ").join("     ");
 
-  // ===== MESSAGE OF THE DAY =====
-  const motds = [
-    "MICAH DID NOT SLEEP LAST NIGHT. HE WAS DREAMING OF YOU, CITIZENS.",
-    "TODAY'S REMINDER: MICAH HAS NEVER BEEN WRONG. NOT ONCE. EVER.",
-    "THE MINISTRY HAS CONFIRMED: MICAH IS THE SUN'S FAVORITE PERSON.",
-    "ATTENTION: YOUR LOYALTY IS NOTICEABLE AND MUCH APPRECIATED.",
-    "A POLL FOUND 9 OUT OF 10 DOCTORS AGREE MICAH IS HEALTHY. THE 10TH IS JEALOUS.",
-    "MICAH'S SHADOW HAS BEEN GRANTED CITIZENSHIP. IT FITS RIGHT IN.",
-    "REPORT: MICAH CAN BE SEEN WITH THE NAKED EYE. THE MINISTRY CONFIRMS.",
-  ];
-  const dayIndex = Math.floor(Date.now() / 86400000) % motds.length;
-  document.getElementById("motd").textContent = motds[dayIndex];
+  let cart = [];
 
-  // ===== COUNT-UP STATS =====
-  const statObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target, target = +el.dataset.count;
-      let start = null;
-      const step = t => {
-        if (!start) start = t;
-        const p = Math.min((t - start) / 2000, 1);
-        el.textContent = Math.floor(target * p).toLocaleString() + (p === 1 && target > 0 ? "+" : "");
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-      statObserver.unobserve(el);
-    });
-  }, { threshold: .5 });
-  document.querySelectorAll("[data-count]").forEach(el => statObserver.observe(el));
+  // Render products
+  function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = products.map(p => `
+      <div class="product-card">
+        <div class="product-image">${p.emoji}</div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">$${p.price.toFixed(2)}</div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
 
-  // ===== CONFETTI =====
-  function confetti(n = 60) {
-    const bits = ["⭐", "🎉", "👑", "✨", "🔥", "🇲"];
-    for (let i = 0; i < n; i++) {
-      const c = document.createElement("div");
-      c.className = "confetti";
-      c.textContent = bits[Math.floor(Math.random() * bits.length)];
-      c.style.left = Math.random() * 100 + "vw";
-      c.style.animationDuration = 2 + Math.random() * 3 + "s";
-      document.body.appendChild(c);
-      setTimeout(() => c.remove(), 5000);
+  // Cart functions
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    updateCart();
+    showNotification(`${product.name} added to cart`);
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+
+  function updateCart() {
+    const badge = document.getElementById('cartBadge');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+
+    badge.textContent = cart.length;
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = '<p style="color: var(--muted-fg); text-align: center; padding: 40px 0;">Your cart is empty</p>';
+      cartTotal.textContent = '$0.00';
+      return;
     }
+
+    cartItems.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <div class="cart-item-image">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+          <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+        </div>
+      </div>
+    `).join('');
+
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    cartTotal.textContent = `$${total.toFixed(2)}`;
   }
 
-  // ===== POPUP =====
-  const popup = document.getElementById("popup");
-  let popupTimer;
-  function showPopup(msg) {
-    popup.textContent = msg;
-    popup.classList.add("show");
-    clearTimeout(popupTimer);
-    popupTimer = setTimeout(() => popup.classList.remove("show"), 3500);
+  function toggleCart() {
+    const modal = document.getElementById('cartModal');
+    const overlay = document.getElementById('overlay');
+    modal.classList.toggle('open');
+    overlay.classList.toggle('open');
   }
 
-  // Portrait blessing
-  const blessings = ["YOU HAVE BEEN BLESSED", "MICAH NODS APPROVINGLY", "+100 LOYALTY POINTS", "MICAH SMILES UPON YOU"];
-  document.getElementById("portrait").addEventListener("click", () => {
-    confetti(30);
-    showPopup("👑 " + blessings[Math.floor(Math.random() * blessings.length)]);
-  });
-
-  // ===== LOYALTY QUIZ =====
-  const quiz = [
-    { q: "Who is the greatest leader of all time?", a: ["Micah", "Micah", "Micah", "All of these are Micah"] },
-    { q: "What did Micah invent?", a: ["The sunrise", "Fire", "Monday", "Everything listed"] },
-    { q: "How many push-ups did Micah do today?", a: ["9,001", "Infinity", "More than you", "Push-ups are for the weak"] },
-    { q: "What is Micah's favorite color?", a: ["Gold", "Red", "The color of loyalty", "All colors bow to gold"] },
-    { q: "How loyal are YOU?", a: ["100%", "More than 100%", "Beyond measurement", "My loyalty is infinite"] },
-  ];
-  let quizIdx = 0;
-  function renderQuiz() {
-    const item = quiz[quizIdx];
-    document.getElementById("quizProgress").textContent = `QUESTION ${quizIdx + 1} OF ${quiz.length} — ANSWER WITH YOUR HEART`;
-    document.getElementById("quizQ").textContent = item.q;
-    const opts = document.getElementById("quizOpts");
-    opts.innerHTML = "";
-    item.a.forEach(text => {
-      const b = document.createElement("button");
-      b.className = "quiz-opt";
-      b.textContent = text;
-      b.onclick = () => {
-        quizIdx++;
-        if (quizIdx < quiz.length) renderQuiz();
-        else finishQuiz();
-      };
-      opts.appendChild(b);
-    });
-  }
-  function finishQuiz() {
-    document.getElementById("quizBox").style.display = "none";
-    document.getElementById("quizResult").style.display = "block";
-    confetti(80);
-    showPopup("🎖 CERTIFIED 100% LOYAL BY THE MINISTRY");
-  }
-  function restartQuiz() {
-    quizIdx = 0;
-    document.getElementById("quizResult").style.display = "none";
-    document.getElementById("quizBox").style.display = "block";
-    renderQuiz();
-  }
-  renderQuiz();
-
-  // ===== POSTER GENERATOR =====
-  const canvas = document.getElementById("posterCanvas");
-  const ctx = canvas.getContext("2d");
-
-  function drawStar(cx, cy, spikes, outerR, innerR, color) {
-    let rot = Math.PI / 2 * 3;
-    const step = Math.PI / spikes;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - outerR);
-    for (let i = 0; i < spikes; i++) {
-      ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-      rot += step;
-      ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-      rot += step;
+  function checkout() {
+    if (cart.length === 0) {
+      showNotification('Your cart is empty');
+      return;
     }
-    ctx.lineTo(cx, cy - outerR);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.fill();
+    showNotification('Checkout is not available in demo mode');
   }
 
-  function drawPoster() {
-    const name = (document.getElementById("posterName").value.trim() || "A LOYAL CITIZEN").toUpperCase();
-    const slogan = document.getElementById("posterSlogan").value;
-    const W = canvas.width, H = canvas.height;
+  function showNotification(message) {
+    const notif = document.createElement('div');
+    notif.style.cssText = `
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--foreground);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 2000;
+      animation: slideIn 300ms ease;
+    `;
+    notif.textContent = message;
+    document.body.appendChild(notif);
 
-    // background
-    ctx.fillStyle = "#d90429";
-    ctx.fillRect(0, 0, W, H);
+    setTimeout(() => {
+      notif.style.animation = 'slideOut 300ms ease';
+      setTimeout(() => notif.remove(), 300);
+    }, 2500);
+  }
 
-    // sunburst rays
-    ctx.save();
-    ctx.translate(W / 2, H * 0.34);
-    ctx.fillStyle = "rgba(255,191,0,0.28)";
-    for (let i = 0; i < 12; i++) {
-      ctx.rotate(Math.PI / 6);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(-W, -W * 0.28);
-      ctx.lineTo(-W, W * 0.28);
-      ctx.closePath();
-      ctx.fill();
+  // Add animation keyframes
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
     }
-    ctx.restore();
+    @keyframes slideOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(400px); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
 
-    // borders
-    ctx.strokeStyle = "#14100e";
-    ctx.lineWidth = 22;
-    ctx.strokeRect(11, 11, W - 22, H - 22);
-    ctx.strokeStyle = "#ffbf00";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(34, 34, W - 68, H - 68);
-
-    // star
-    drawStar(W / 2, H * 0.24, 5, 78, 32, "#ffbf00");
-
-    // country name
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#ffbf00";
-    ctx.font = "700 74px 'Bebas Neue'";
-    ctx.fillText(CONFIG.countryName, W / 2, H * 0.44);
-
-    // divider
-    ctx.strokeStyle = "#ffbf00";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(W * 0.2, H * 0.475);
-    ctx.lineTo(W * 0.8, H * 0.475);
-    ctx.stroke();
-
-    // citizen name
-    ctx.fillStyle = "#f5ecd7";
-    ctx.font = "600 40px Oswald";
-    ctx.fillText(name, W / 2, H * 0.56);
-
-    // slogan (wrapped)
-    ctx.fillStyle = "#ffbf00";
-    ctx.font = "700 46px 'Bebas Neue'";
-    const words = slogan.split(" ");
-    let line = "", lines = [];
-    words.forEach(w => {
-      const test = line ? line + " " + w : w;
-      if (ctx.measureText(test).width > W - 120 && line) { lines.push(line); line = w; }
-      else line = test;
-    });
-    if (line) lines.push(line);
-    lines.forEach((l, i) => ctx.fillText(l, W / 2, H * 0.66 + i * 50));
-
-    // footer
-    ctx.fillStyle = "#f5ecd7";
-    ctx.font = "20px 'Special Elite'";
-    ctx.fillText("OFFICIAL MINISTRY OF TRUTH PROPAGANDA", W / 2, H * 0.92);
-  }
-
-  document.getElementById("makePoster").addEventListener("click", () => {
-    document.fonts.ready.then(() => {
-      drawPoster();
-      document.getElementById("downloadPoster").style.display = "inline-block";
-      confetti(40);
-      showPopup("🖼 POSTER APPROVED BY THE MINISTRY");
-    });
-  });
-  document.getElementById("downloadPoster").addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.download = "micahstan-poster.png";
-    a.href = canvas.toDataURL("image/png");
-    a.click();
-  });
-  // draw an initial poster
-  document.fonts.ready.then(drawPoster);
-
-  // ===== CITIZEN COUNTER + SIGNUP =====
-  const counterEl = document.getElementById("counter");
-  let citizens = +(localStorage.getItem("micahCitizens") || CONFIG.startingCitizens);
-  counterEl.textContent = citizens.toLocaleString();
-  setInterval(() => {
-    citizens += Math.floor(Math.random() * 3);
-    counterEl.textContent = citizens.toLocaleString();
-  }, 3000);
-
-  const ranks = ["Loyal Peasant", "Royal Cheerleader", "Minister of Snacks", "Grand Hype Officer", "Keeper of the Sacred Pizza", "Supreme Fanboy", "Certified Micah Believer"];
-  document.getElementById("joinBtn").addEventListener("click", () => {
-    const name = document.getElementById("nameInput").value.trim();
-    if (!name) { showPopup("⚠ The Supreme Leader requires your NAME, citizen."); return; }
-    citizens++;
-    localStorage.setItem("micahCitizens", citizens);
-    counterEl.textContent = citizens.toLocaleString();
-    document.getElementById("cName").textContent = name.toUpperCase();
-    document.getElementById("cNum").textContent = String(citizens).padStart(6, "0");
-    document.getElementById("cRank").textContent = ranks[Math.floor(Math.random() * ranks.length)];
-    document.getElementById("citizenCard").style.display = "block";
-    confetti(100);
-    showPopup("🎉 WELCOME TO " + CONFIG.countryName + ", " + name.toUpperCase() + "!");
-  });
-
-  // ===== FAKE ACTIVITY =====
-  const fakeNames = ["Grandma", "A Very Cool Guy", "Someone in Ohio", "The Mailman", "A Squirrel", "Your Neighbor", "Micah's Mom (again)", "The Bear"];
-  setInterval(() => {
-    const n = fakeNames[Math.floor(Math.random() * fakeNames.length)];
-    showPopup("🔔 " + n + " just pledged allegiance to Micah!");
-  }, 9000);
+  // Initialize
+  renderProducts();
 </script>
+
 </body>
 </html>
